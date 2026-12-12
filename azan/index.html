@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Azan Display</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Azan">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Jost:wght@200;300;400;500&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F1EC; --bg2:#E7E5DD; --ink:#1D2530; --muted:#6E7682; --accent:#2F6B6B; --line:rgba(29,37,48,.14);
+  --glow:rgba(47,107,107,.35);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --display:"Marcellus","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --ui:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --arabic:"Amiri","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121820; --bg2:#1A222D; --ink:#E9E6DF; --muted:#8B94A0; --accent:#6FB3AE; --line:rgba(233,230,223,.14); --glow:rgba(111,179,174,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121820; --bg2:#1A222D; --ink:#E9E6DF; --muted:#8B94A0; --accent:#6FB3AE; --line:rgba(233,230,223,.14); --glow:rgba(111,179,174,.4);
+}
+/* Colour themes (chosen in settings) */
+:root[data-palette="midnight"]{--bg:#0E1A2B;--bg2:#15243A;--ink:#EFE8D8;--muted:#8D99AB;--accent:#D6B36E;--line:rgba(239,232,216,.13);--glow:rgba(214,179,110,.45)}
+:root[data-palette="emerald"]{--bg:#0E2722;--bg2:#153630;--ink:#F2ECDF;--muted:#8DA79C;--accent:#CFAE66;--line:rgba(242,236,223,.13);--glow:rgba(207,174,102,.45)}
+:root[data-palette="isfahan"]{--bg:#14244F;--bg2:#1B2F63;--ink:#F3EFE6;--muted:#97A3C4;--accent:#5CC3C9;--line:rgba(243,239,230,.14);--glow:rgba(92,195,201,.45)}
+:root[data-palette="dawn"]{--bg:#F3E3DD;--bg2:#E9DDEA;--ink:#2D2440;--muted:#7C6F8C;--accent:#B5577A;--line:rgba(45,36,64,.14);--glow:rgba(181,87,122,.35)}
+:root[data-palette="desert"]{--bg:#EEE2CB;--bg2:#E4D5B8;--ink:#33281B;--muted:#86735A;--accent:#256B6E;--line:rgba(51,40,27,.15);--glow:rgba(37,107,110,.35)}
+:root[data-palette="rose"]{--bg:#2A1720;--bg2:#3A2130;--ink:#F5E8E6;--muted:#B3959D;--accent:#E8A9A0;--line:rgba(245,232,230,.13);--glow:rgba(232,169,160,.45)}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;background:var(--bg)}
+body{height:100%;background:var(--bg);background-image:var(--grad,none);color:var(--ink);font-family:var(--ui);overflow:hidden;-webkit-font-smoothing:antialiased;transition:background-color .8s ease,color .8s ease}
+button,select,input{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Geometric backdrop: an eight-point star lattice, barely there */
+.backdrop{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0}
+.backdrop::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:var(--accent);opacity:.07;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Crect x='26' y='26' width='44' height='44'/%3E%3Crect x='26' y='26' width='44' height='44' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 0L17 17M96 0L79 17M0 96L17 79M96 96L79 79M48 0V17M48 96V79M0 48H17M96 48H79'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Crect x='26' y='26' width='44' height='44'/%3E%3Crect x='26' y='26' width='44' height='44' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 0L17 17M96 0L79 17M0 96L17 79M96 96L79 79M48 0V17M48 96V79M0 48H17M96 48H79'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-size:96px 96px;mask-size:96px 96px}
+.backdrop::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(ellipse at 50% 38%,transparent 35%,var(--vig,var(--bg)) 100%)}
+
+.app{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto 1fr auto auto;padding:2.6vmin 4vmin;padding:clamp(14px,2.6vmin,32px) clamp(18px,4vmin,56px);gap:1.5vmin;gap:clamp(6px,1.5vmin,18px)}
+
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.dates{line-height:1.35}
+.hijri{font-family:var(--display);font-size:2.6vmin;font-size:clamp(1rem,2.6vmin,1.6rem)}
+.greg{color:var(--muted);font-size:1.9vmin;font-size:clamp(.85rem,1.9vmin,1.1rem);font-weight:300}
+.top-right{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:1.9vmin;font-size:clamp(.85rem,1.9vmin,1.1rem);font-weight:300;text-align:right}
+.icon-btn{background:none;border:1px solid var(--line);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;opacity:.75;transition:opacity .2s}
+.icon-btn:hover{opacity:1}
+.icon-btn svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.6}
+
+.centre{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.clock{font-family:var(--ui);font-weight:200;font-size:24vmin;font-size:clamp(4.5rem,24vmin,15rem);line-height:.9;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:flex;align-items:baseline}
+.clock .ampm{font-size:.18em;font-weight:300;letter-spacing:.04em;margin-left:.35em;color:var(--muted)}
+.arc{width:100%;width:min(100%,1050px);height:auto;margin-top:1.5vmin;margin-top:clamp(4px,1.5vmin,18px);overflow:visible}
+.arc .base{fill:none;stroke:var(--line);stroke-width:2}
+.arc .done{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;opacity:.85}
+.arc .tick{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.arc .tick.small{stroke:var(--muted)}
+.arc .tlabel{fill:var(--muted);font-family:var(--ui);font-size:15px;font-weight:300;text-anchor:middle}
+.arc .sun{fill:var(--accent);filter:drop-shadow(0 0 6px var(--glow));transition:opacity 2s}
+.arc .moon{fill:var(--accent);opacity:.6;transition:opacity 2s}
+/* Night: soften the brightest shapes so nothing glows in a dark room */
+body.dim .arc .sun{filter:none;opacity:.45}
+body.dim .arc .moon{opacity:.3}
+body.dim .arc .done{opacity:.5}
+body.dim .cell.current::before{box-shadow:none}
+body.dim .clock{opacity:.8}
+
+.next{display:flex;flex-direction:column;align-items:center;gap:.25em;margin-top:.5vmin;margin-top:clamp(0px,.5vmin,8px)}
+.next-title{display:flex;align-items:baseline}
+.next-ar{margin-left:.5em}
+.next-name{font-family:var(--display);font-size:6.4vmin;font-size:clamp(1.8rem,6.4vmin,4rem);line-height:1}
+.next-ar{font-family:var(--arabic);font-size:5.6vmin;font-size:clamp(1.6rem,5.6vmin,3.6rem);line-height:1;color:var(--accent)}
+.countdown{color:var(--muted);font-size:2.8vmin;font-size:clamp(1rem,2.8vmin,1.7rem);font-weight:300;font-variant-numeric:tabular-nums}
+
+.times{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);padding-top:1.6vmin;padding-top:clamp(8px,1.6vmin,18px)}
+.cell{position:relative;text-align:center;padding:1.4vmin 4px;padding:clamp(6px,1.4vmin,16px) 4px;color:var(--muted);transition:color .6s}
+.cell .ar{font-family:var(--arabic);font-size:2.8vmin;font-size:clamp(1.05rem,2.8vmin,1.75rem);line-height:1.2}
+.cell .en{font-family:var(--display);font-size:2.4vmin;font-size:clamp(.95rem,2.4vmin,1.45rem);margin-top:.15em}
+.cell .tm{font-size:3.4vmin;font-size:clamp(1.15rem,3.4vmin,2.2rem);font-weight:300;font-variant-numeric:tabular-nums;margin-top:.2em;color:var(--ink);opacity:.75}
+.cell.sunrise .tm{opacity:.5}
+.cell.sunrise .en,.cell.sunrise .ar{opacity:.7}
+.cell.off .tm::after{content:" (silent)";font-size:.45em;opacity:.8}
+.cell.current{color:var(--ink)}
+.cell.current .tm{opacity:1}
+.cell.current::before{content:"";position:absolute;top:calc(-1 * 1.6vmin - 1px);top:calc(-1 * clamp(8px,1.6vmin,18px) - 1px);left:22%;right:22%;height:3px;border-radius:2px;background:var(--accent);box-shadow:0 0 14px var(--glow)}
+.cell.next-up .en{color:var(--accent)}
+.cell.next-up .tm{opacity:1;font-weight:400}
+
+.footer-note.warn{color:var(--accent)}
+.footer-note{text-align:center;color:var(--muted);font-size:.85rem;font-weight:300;min-height:1.2em}
+
+/* Night dimming */
+.dimmer{position:fixed;top:0;right:0;bottom:0;left:0;background:#000;opacity:0;pointer-events:none;transition:opacity 2s;z-index:5}
+body.dim .dimmer{opacity:.55}
+
+/* Overlays */
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:var(--bg)}
+.overlay.show{display:flex}
+.start h1{font-family:var(--display);font-weight:400;font-size:6vmin;font-size:clamp(2rem,6vmin,3.6rem)}
+.start .ar-big{font-family:var(--arabic);font-size:9vmin;font-size:clamp(2.6rem,9vmin,5.5rem);color:var(--accent);line-height:1.3}
+.start p{color:var(--muted);max-width:34ch;margin:14px auto 28px;font-weight:300;font-size:2.4vmin;font-size:clamp(1rem,2.4vmin,1.25rem);line-height:1.5}
+.btn{background:var(--accent);color:var(--bg);border:none;border-radius:999px;padding:14px 34px;font-size:2.4vmin;font-size:clamp(1rem,2.4vmin,1.25rem);font-weight:500;cursor:pointer;box-shadow:0 0 30px var(--glow)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.playing .ar-big{font-family:var(--arabic);font-size:18vmin;font-size:clamp(4rem,18vmin,11rem);color:var(--accent);line-height:1.25;text-shadow:0 0 40px var(--glow)}
+.playing .pname{font-family:var(--display);font-size:6vmin;font-size:clamp(1.8rem,6vmin,3.6rem);margin-top:.2em}
+.playing .ptime{color:var(--muted);font-size:2.6vmin;font-size:clamp(1rem,2.6vmin,1.5rem);font-weight:300;margin:.4em 0 2em}
+.pulse{width:22vmin;width:clamp(110px,22vmin,200px);height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:2em}
+.pulse span{display:block;height:100%;width:0;background:var(--accent);transition:width .5s linear}
+
+/* Settings sheet */
+.sheet{position:fixed;top:0;right:0;bottom:0;width:460px;width:min(460px,100%);z-index:30;background:var(--bg2);border-left:1px solid var(--line);
+  padding:calc(env(safe-area-inset-top,0px) + 22px) 24px calc(env(safe-area-inset-bottom,0px) + 28px);overflow-y:auto;transform:translateX(105%);transition:transform .35s ease;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+.sheet.open{transform:none}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sheet h2{font-family:var(--display);font-weight:400;font-size:1.7rem}
+.group{padding:18px 0;border-bottom:1px solid var(--line)}
+.group h3{font-family:var(--display);font-weight:400;font-size:1.2rem;margin-bottom:10px}
+.hint{color:var(--muted);font-size:.88rem;font-weight:300;line-height:1.45;margin-top:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.row label{font-size:.95rem}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:120px}
+.field span{font-size:.85rem;color:var(--muted)}
+input[type=text],input[type=number],select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+.small-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;font-size:.95rem}
+.small-btn.primary{background:var(--accent);color:var(--bg);border-color:transparent}
+.swatches{display:block}
+.swatch-group{font-size:.85rem;color:var(--muted);margin:14px 0 8px}
+.swatch-group:first-child{margin-top:0}
+.swatch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.swatch{margin:0}
+input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:3px}
+.swatch{border:2px solid transparent;border-radius:14px;padding:0;cursor:pointer;background:none;text-align:center;font-size:.8rem;color:var(--muted)}
+.swatch .chip{display:block;height:46px;border-radius:11px;margin-bottom:5px;position:relative;overflow:hidden}
+.swatch .chip i{position:absolute;right:8px;bottom:8px;width:14px;height:14px;border-radius:50%}
+.swatch[aria-pressed="true"]{border-color:var(--accent)}
+.adjust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.toggles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin-top:6px}
+.toggles label{display:flex;gap:8px;align-items:center}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.file-btn{display:inline-block;text-align:center;align-self:flex-start}
+.saved{color:var(--accent)}
+.status{font-size:.9rem;margin-top:8px;color:var(--accent);min-height:1.2em}
+
+
+/* Living sky: a soft light that follows the sun and changes colour through the day */
+.sky{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0;opacity:0;transition:opacity 3s ease}
+body.fx-sky .sky{opacity:1}
+.stars{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0;opacity:0;transition:opacity 4s ease}
+body.fx-sky.starry .stars{opacity:1}
+.star-layer{position:absolute;top:0;left:0;width:2px;height:2px;border-radius:50%;opacity:.35;will-change:opacity;animation:twinkle 7s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.18}50%{opacity:.75}}
+body.dim .star-layer{animation-play-state:paused}
+/* Turning rosette behind the clock */
+.centre{position:relative}
+.rosette{position:absolute;left:50%;top:44%;width:78vmin;width:min(78vmin,760px);height:78vmin;height:min(78vmin,760px);margin-left:calc(78vmin / -2);margin-left:calc(min(78vmin,760px) / -2);margin-top:calc(78vmin / -2);margin-top:calc(min(78vmin,760px) / -2);pointer-events:none;z-index:-1;opacity:0;transition:opacity 2s}
+.rosette{will-change:transform;animation:turn 360s linear infinite}
+.rosette g{fill:none;stroke:var(--accent);stroke-width:.35}
+body.dim .rosette{animation-play-state:paused}
+body.fx-rosette .rosette{opacity:.16}
+body.fx-rosette .backdrop::before{opacity:.035}
+body.dim .rosette{opacity:.06}
+@keyframes turn{to{transform:rotate(360deg)}}
+.clock,.arc,.next{position:relative}
+/* Name of Allah, centred in the header */
+.top{position:relative}
+.name-of-allah{position:absolute;left:50%;top:0;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity 1.6s ease;pointer-events:none;max-width:40%}
+body.fx-names .name-of-allah.on{opacity:1}
+.noa-ar{font-family:var(--arabic);font-size:4.4vmin;font-size:clamp(1.5rem,4.4vmin,2.6rem);line-height:1.15;color:var(--accent)}
+.noa-en{font-size:1.8vmin;font-size:clamp(.8rem,1.8vmin,1.05rem);color:var(--muted);font-weight:300;margin-top:2px}
+.noa-en b{font-family:var(--display);font-weight:400;color:var(--ink);opacity:.85}
+/* Progress towards the next prayer */
+.prog{width:260px;width:min(260px,42vw);height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:.5em}
+.prog span{display:block;height:100%;width:0;background:var(--accent);transition:width 1s linear}
+@media (prefers-reduced-motion:reduce){.rosette,.star-layer{animation:none}}
+/* Lite mode for older iPads: no full-screen pattern mask, nothing animating continuously */
+body.lite .backdrop::before{display:none}
+body.lite .rosette,body.lite .star-layer{animation:none;will-change:auto}
+body.lite .prog span{transition:none}
+body.lite .sky{transition:none}
+@media (max-width:700px){.name-of-allah{display:none}}
+@media (orientation:portrait){
+  .times{grid-template-columns:repeat(3,1fr);row-gap:6px}
+  .cell.current::before{top:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Display faces ===== */
+.face{display:none;min-height:0;position:relative}
+body[data-face="digital"] .centre,body[data-face="digital"] .times,
+body[data-face="board"] .centre,body[data-face="board"] .times,
+body[data-face="dial"] .centre,body[data-face="dial"] .times,
+body[data-face="arabic"] .centre,body[data-face="arabic"] .times{display:none}
+body[data-face="digital"] #faceDigital,body[data-face="board"] #faceBoard,body[data-face="dial"] #faceDial,body[data-face="arabic"] #faceArabic{display:flex}
+.face-in{animation:faceIn .9s ease both}
+@keyframes faceIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.lite .face-in{animation:none}
+
+/* Seven-segment LED digits */
+.seg .on{fill:var(--accent)}
+.seg .off{fill:var(--ink);opacity:.06}
+.seg.glow .on{filter:drop-shadow(0 0 6px var(--glow))}
+body.lite .seg.glow .on,body.dim .seg.glow .on{filter:none}
+.seg svg{display:block;height:1em;overflow:visible}
+.seg.blink-off .col{opacity:.08}
+
+/* Digital face */
+#faceDigital{flex-direction:column;align-items:center;justify-content:center}
+.dg-row{margin-top:2.4vmin}
+.dg-panel{position:relative;display:flex;flex-direction:column;align-items:center;padding:3vmin 5vmin 2.6vmin;border-radius:26px;background:var(--panel2);border:1px solid var(--line);box-shadow:inset 0 2px 18px rgba(0,0,0,.25),0 20px 60px rgba(0,0,0,.15)}
+.dg-panel::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px)}
+.dg-main{display:flex;align-items:flex-end}
+.dg-side{margin-left:1.6vmin}
+.dg-clock{font-size:24vmin;font-size:clamp(90px,24vmin,250px);line-height:1}
+.dg-side{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:.6vmin}
+.dg-ampm{margin-bottom:1vmin}
+.dg-sec{font-size:7.5vmin;font-size:clamp(30px,7.5vmin,78px);line-height:1}
+.dg-ampm{font-family:var(--ui);font-weight:500;letter-spacing:.2em;color:var(--accent);font-size:2.2vmin;font-size:clamp(.8rem,2.2vmin,1.3rem)}
+.dg-meta{display:flex;align-items:center;margin-top:1.6vmin;color:var(--muted);font-size:2.2vmin;font-size:clamp(.85rem,2.2vmin,1.3rem);letter-spacing:.12em;text-transform:uppercase}
+.dg-meta b{color:var(--ink);font-weight:500}
+.dg-next{display:flex;align-items:center}
+.dg-next .lbl{margin-right:2.4vmin}
+.dg-next .lbl{text-align:right}
+.dg-next .lbl .en{font-family:var(--display);font-size:4vmin;font-size:clamp(1.3rem,4vmin,2.6rem);line-height:1}
+.dg-next .lbl .ar{font-family:var(--arabic);color:var(--accent);font-size:3.6vmin;font-size:clamp(1.2rem,3.6vmin,2.3rem);line-height:1.2}
+.dg-count{font-size:8vmin;font-size:clamp(34px,8vmin,80px);line-height:1}
+.dg-row{display:grid;grid-template-columns:repeat(6,1fr);grid-gap:1.4vmin;gap:1.4vmin;width:100%;width:min(100%,1150px)}
+.dg-cell{border:1px solid var(--line);border-radius:14px;padding:1.4vmin 1vmin 1.2vmin;text-align:center;background:var(--panel);transition:border-color .6s,background .6s}
+.dg-cell .n{font-size:1.8vmin;font-size:clamp(.75rem,1.8vmin,1.05rem);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dg-cell .t{font-size:5vmin;font-size:clamp(22px,5vmin,52px);line-height:1;display:flex;justify-content:center;margin-top:.8vmin}
+.dg-cell.next{border-color:var(--accent);background:var(--panel2);box-shadow:0 0 24px var(--glow)}
+.dg-cell.next .n{color:var(--accent)}
+.dg-cell.sunrise{opacity:.65}
+
+/* Mosque board face */
+#faceBoard{align-items:center;justify-content:center;padding:4vmin 2vmin 2vmin}
+.bd-left{margin-right:5vmin;flex:1 1 40%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+.bd-clock{font-weight:200;font-size:17vmin;font-size:clamp(4rem,17vmin,11rem);line-height:.95;font-variant-numeric:tabular-nums}
+.bd-clock small{font-size:.22em;color:var(--muted);font-weight:300;margin-left:.2em}
+.bd-hijri{font-family:var(--display);font-size:3.4vmin;font-size:clamp(1.1rem,3.4vmin,2rem);color:var(--accent);margin-top:2vmin}
+.bd-next{margin-top:3vmin;color:var(--muted);font-size:2.6vmin;font-size:clamp(1rem,2.6vmin,1.5rem);font-weight:300}
+.bd-next b{font-family:var(--display);font-weight:400;color:var(--ink);font-size:1.25em}
+.bd-sunnah{margin-top:2.6vmin;font-size:1.9vmin;font-size:clamp(.8rem,1.9vmin,1.05rem);color:var(--muted);line-height:1.7;font-weight:300}
+.bd-sunnah span{color:var(--ink);opacity:.85}
+.bd-right{flex:1 1 55%;max-width:760px;position:relative;border:1px solid var(--line);border-radius:22px;padding:3vmin 3.4vmin;display:flex;flex-direction:column;justify-content:center;background:var(--panel)}
+.bd-right::before{content:"";position:absolute;left:8px;right:8px;top:8px;bottom:8px;border:1px solid var(--line);border-radius:16px;pointer-events:none}
+.bd-orn{position:absolute;width:26px;height:26px;background:var(--accent);opacity:.8;transform:rotate(45deg);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
+.bd-orn.tl{left:-13px;top:-13px}.bd-orn.tr{right:-13px;top:-13px}.bd-orn.bl{left:-13px;bottom:-13px}.bd-orn.br{right:-13px;bottom:-13px}
+.bd-head{display:grid;grid-template-columns:1.2fr 1fr 1fr;padding:0 2vmin 1.2vmin;color:var(--muted);font-size:1.6vmin;font-size:clamp(.7rem,1.6vmin,.95rem);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.bd-head span:last-child,.bd-row .tm{text-align:right}
+.bd-head span:nth-child(2),.bd-row .ar{text-align:center}
+.bd-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;align-items:center;padding:1.5vmin 2vmin;border-bottom:1px solid var(--line);position:relative;border-radius:12px;transition:background .6s}
+.bd-row:last-child{border-bottom:none}
+.bd-row .en{font-family:var(--display);font-size:3.6vmin;font-size:clamp(1.2rem,3.6vmin,2.3rem)}
+.bd-row .ar{font-family:var(--arabic);font-size:3.6vmin;font-size:clamp(1.2rem,3.6vmin,2.3rem);color:var(--accent);line-height:1.2}
+.bd-row .tm{white-space:nowrap;font-size:4.2vmin;font-size:clamp(1.3rem,4.2vmin,2.7rem);font-weight:300;font-variant-numeric:tabular-nums}
+.bd-row.sunrise{opacity:.55}
+.bd-row.next{background:linear-gradient(90deg,var(--glow),transparent 85%)}
+.bd-row.next::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:4px;border-radius:3px;background:var(--accent)}
+.bd-row.next .tm{font-weight:400}
+.bd-row.past .tm,.bd-row.past .en{opacity:.55}
+
+/* Day circle face */
+#faceDial{align-items:center;justify-content:center}
+.dial{height:100%;max-height:100%;width:auto;max-width:100%;overflow:visible}
+.dial .ring{fill:none;stroke:var(--line);stroke-width:1}
+.dial .band{fill:none;stroke-width:22}
+.dial .b-night{stroke:var(--ink);opacity:.06}
+.dial .b-twi{stroke:var(--accent);opacity:.22}
+.dial .b-day{stroke:var(--accent);opacity:.5}
+.dial .htick{stroke:var(--muted);stroke-width:1;opacity:.6}
+.dial .hlab{fill:var(--muted);font-size:9px;text-anchor:middle;dominant-baseline:middle;font-family:var(--ui);opacity:.8}
+.dial .pdot{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.dial .pdot.next{fill:var(--accent)}
+.dial .plab{fill:var(--ink);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:var(--display)}
+.dial .ptm{fill:var(--muted);font-size:9.5px;text-anchor:middle;dominant-baseline:middle;font-family:var(--ui)}
+.dial .hand{stroke:var(--accent);stroke-width:1.4;opacity:.7}
+.dial .orb{fill:var(--accent);filter:drop-shadow(0 0 8px var(--glow))}
+body.dim .dial .orb,body.lite .dial .orb{filter:none}
+.dial .c-time{fill:var(--ink);font-family:var(--ui);font-weight:200;font-size:44px;text-anchor:middle;dominant-baseline:middle}
+.dial .c-next{fill:var(--accent);font-family:var(--arabic);font-size:22px;text-anchor:middle;dominant-baseline:middle}
+.dial .c-sub{fill:var(--muted);font-family:var(--ui);font-weight:300;font-size:10.5px;text-anchor:middle;dominant-baseline:middle}
+.dial .inner{fill:none;stroke:var(--accent);stroke-width:.5;opacity:.35}
+
+/* Arabic face */
+#faceArabic{flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl}
+.ar-clock{font-family:var(--arabic);font-size:26vmin;font-size:clamp(5rem,26vmin,17rem);line-height:1.05;color:var(--ink);font-weight:400}
+.ar-clock small{font-size:.22em;color:var(--muted);margin-right:.3em}
+.ar-orn{width:60vmin;width:min(60vmin,520px);height:24px;margin:1vmin 0 2vmin;color:var(--accent);opacity:.8}
+.ar-next{font-family:var(--arabic);font-size:7vmin;font-size:clamp(1.8rem,7vmin,4.4rem);color:var(--accent);line-height:1.3}
+.ar-sub{font-family:var(--arabic);font-size:3vmin;font-size:clamp(1rem,3vmin,1.8rem);color:var(--muted);margin-top:.6vmin}
+.ar-en{direction:ltr;font-size:2vmin;font-size:clamp(.85rem,2vmin,1.15rem);color:var(--muted);font-weight:300;margin-top:1.4vmin;letter-spacing:.06em}
+.ar-row{direction:rtl;display:flex;margin-top:4vmin;flex-wrap:wrap;justify-content:center}
+.ar-row div{margin:0 2.25vmin;font-family:var(--arabic);color:var(--muted);font-size:2.8vmin;font-size:clamp(1rem,2.8vmin,1.7rem);line-height:1.4}
+.ar-row div b{display:block;color:var(--ink);font-weight:400;font-size:1.1em}
+.ar-row div.next b,.ar-row div.next{color:var(--accent)}
+
+/* Face switch button and toast */
+.face-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);transform:translateX(-50%);z-index:15;background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:10px 22px;border-radius:999px;font-size:.95rem;opacity:0;transition:opacity .4s;pointer-events:none}
+.face-toast.show{opacity:1}
+.face-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:10px;gap:10px}
+.face-opt{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 6px;cursor:pointer;font-size:.88rem;text-align:center}
+.face-opt svg{display:block;width:100%;height:42px;margin-bottom:6px;stroke:var(--accent);fill:none;stroke-width:1.5}
+.face-opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+
+/* Mihrab arch frame (classic face) */
+.mihrab{position:absolute;left:50%;top:50%;width:50vmin;width:min(50vmin,500px);height:66vmin;height:min(66vmin,660px);transform:translate(-50%,-50%);-webkit-mask-image:linear-gradient(#000 55%,transparent 95%);mask-image:linear-gradient(#000 55%,transparent 95%);pointer-events:none;z-index:-1;opacity:0;transition:opacity 1.5s}
+.mihrab path{fill:none;stroke:var(--accent);stroke-width:1.2}
+body.fx-mihrab .mihrab{opacity:.3}
+body.fx-mihrab.fx-rosette .rosette{opacity:.08}
+body.dim .mihrab{opacity:.1}
+
+/* Background patterns (chosen in settings) */
+body[data-pattern="girih"] .backdrop::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M30 0L60 17.3L90 0M30 0L0 17.3V52L30 69.3L60 52V17.3M60 17.3L90 0L120 17.3V52L90 69.3L60 52M30 69.3V104M90 69.3V104M0 52L30 34.6L60 52L90 34.6L120 52M30 34.6V0M90 34.6V0'/%3E%3C/g%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M30 0L60 17.3L90 0M30 0L0 17.3V52L30 69.3L60 52V17.3M60 17.3L90 0L120 17.3V52L90 69.3L60 52M30 69.3V104M90 69.3V104M0 52L30 34.6L60 52L90 34.6L120 52M30 34.6V0M90 34.6V0'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-size:120px 104px;mask-size:120px 104px}
+body[data-pattern="arches"] .backdrop::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='110' viewBox='0 0 80 110'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M8 110V50C8 28 26 16 40 4C54 16 72 28 72 50V110'/%3E%3Cpath d='M18 110V54C18 38 30 28 40 19C50 28 62 38 62 54V110'/%3E%3C/g%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='110' viewBox='0 0 80 110'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M8 110V50C8 28 26 16 40 4C54 16 72 28 72 50V110'/%3E%3Cpath d='M18 110V54C18 38 30 28 40 19C50 28 62 38 62 54V110'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-size:80px 110px;mask-size:80px 110px}
+body[data-pattern="dots"] .backdrop::before{-webkit-mask-image:radial-gradient(circle,#000 1.2px,transparent 1.6px);mask-image:radial-gradient(circle,#000 1.2px,transparent 1.6px);-webkit-mask-size:26px 26px;mask-size:26px 26px}
+body[data-pattern="none"] .backdrop::before{display:none}
+.backdrop::before{opacity:var(--pat,.07)!important}
+
+/* Slowly drifting colour light for themes that have one */
+.aura{position:fixed;top:-20%;left:-20%;right:-20%;bottom:-20%;pointer-events:none;z-index:0;background:var(--aura,none);opacity:.9;animation:drift 80s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(4%,-3%) rotate(6deg)}100%{transform:translate(-4%,3%) rotate(-5deg)}}
+body.lite .aura,body.dim .aura{animation:none}
+
+@media (orientation:portrait){
+  .dg-row{grid-template-columns:repeat(3,1fr)}
+  #faceBoard{flex-direction:column}
+  .bd-left{flex:0 0 auto}
+  .bd-right{flex:0 0 auto;width:100%}
+  .dg-meta{flex-direction:column}
+  .bd-left{margin:0 0 4vmin}
+}
+@media (max-width:700px){.dg-row{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<script>
+(function(){
+  function show(msg){ var b=document.getElementById('diag'); if(!b){ b=document.createElement('div'); b.id='diag';
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#7a1f1f;color:#fff;padding:12px 14px;border-radius:10px;font:15px/1.4 -apple-system,sans-serif';
+    (document.body||document.documentElement).appendChild(b);} b.textContent=msg; }
+  var ua=navigator.userAgent, m=ua.match(/OS (\d+)_(\d+)/), ver=m?(m[1]+'.'+m[2]):'unknown';
+  window.onerror=function(msg,src,line){ show('The app hit an error (iOS '+ver+'): '+msg+(line?' [line '+line+']':'')); };
+  window.addEventListener('load',function(){ setTimeout(function(){ if(!window.__azanReady) show('The app didn\'t start on this device (iOS '+ver+'). Please send this message to get it fixed.'); },2500); });
+})();
+</script>
+<div class="aura" id="aura" aria-hidden="true"></div>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="dimmer" aria-hidden="true"></div>
+
+<main class="app">
+  <header class="top">
+    <div class="dates">
+      <div class="hijri" id="hijri"></div>
+      <div class="greg" id="greg"></div>
+    </div>
+    <div class="name-of-allah" id="noa" aria-live="off">
+      <div class="noa-ar" id="noaAr" lang="ar"></div>
+      <div class="noa-en" id="noaEn"></div>
+    </div>
+    <div class="top-right">
+      <span id="place"></span>
+      <button class="icon-btn" id="nextFace" aria-label="Change display style">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </button>
+      <button class="icon-btn" id="openSettings" aria-label="Open settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="centre">
+    <svg class="mihrab" viewBox="0 0 200 260" aria-hidden="true"><path d="M10 258V110C10 60 60 40 100 4C140 40 190 60 190 110V258"/><path d="M24 258V114C24 72 66 54 100 24C134 54 176 72 176 114V258"/><path d="M100 4V-6M96 -2h8"/></svg>
+    <svg class="rosette" id="rosette" viewBox="-100 -100 200 200" aria-hidden="true"><g><circle r="97"/><circle r="92"/><circle r="62"/><circle r="30"/><polygon points="86.00,0.00 0.00,86.00 -86.00,0.00 -0.00,-86.00"/><polygon points="60.81,60.81 -60.81,60.81 -60.81,-60.81 60.81,-60.81"/><polygon points="48.04,19.90 -19.90,48.04 -48.04,-19.90 19.90,-48.04"/><polygon points="19.90,48.04 -48.04,19.90 -19.90,-48.04 48.04,-19.90"/><polygon points="92.00,0.00 70.62,14.05 85.00,35.21 59.87,40.00 65.05,65.05 40.00,59.87 35.21,85.00 14.05,70.62 0.00,92.00 -14.05,70.62 -35.21,85.00 -40.00,59.87 -65.05,65.05 -59.87,40.00 -85.00,35.21 -70.62,14.05 -92.00,0.00 -70.62,-14.05 -85.00,-35.21 -59.87,-40.00 -65.05,-65.05 -40.00,-59.87 -35.21,-85.00 -14.05,-70.62 -0.00,-92.00 14.05,-70.62 35.21,-85.00 40.00,-59.87 65.05,-65.05 59.87,-40.00 85.00,-35.21 70.62,-14.05"/><circle cx="72.06" cy="29.85" r="5"/><circle cx="29.85" cy="72.06" r="5"/><circle cx="-29.85" cy="72.06" r="5"/><circle cx="-72.06" cy="29.85" r="5"/><circle cx="-72.06" cy="-29.85" r="5"/><circle cx="-29.85" cy="-72.06" r="5"/><circle cx="29.85" cy="-72.06" r="5"/><circle cx="72.06" cy="-29.85" r="5"/><line x1="30.00" y1="0.00" x2="52.00" y2="0.00"/><line x1="27.72" y1="11.48" x2="48.04" y2="19.90"/><line x1="21.21" y1="21.21" x2="36.77" y2="36.77"/><line x1="11.48" y1="27.72" x2="19.90" y2="48.04"/><line x1="0.00" y1="30.00" x2="0.00" y2="52.00"/><line x1="-11.48" y1="27.72" x2="-19.90" y2="48.04"/><line x1="-21.21" y1="21.21" x2="-36.77" y2="36.77"/><line x1="-27.72" y1="11.48" x2="-48.04" y2="19.90"/><line x1="-30.00" y1="0.00" x2="-52.00" y2="0.00"/><line x1="-27.72" y1="-11.48" x2="-48.04" y2="-19.90"/><line x1="-21.21" y1="-21.21" x2="-36.77" y2="-36.77"/><line x1="-11.48" y1="-27.72" x2="-19.90" y2="-48.04"/><line x1="-0.00" y1="-30.00" x2="-0.00" y2="-52.00"/><line x1="11.48" y1="-27.72" x2="19.90" y2="-48.04"/><line x1="21.21" y1="-21.21" x2="36.77" y2="-36.77"/><line x1="27.72" y1="-11.48" x2="48.04" y2="-19.90"/></g></svg>
+    <div class="clock" id="clock" aria-live="off"></div>
+    <svg class="arc" viewBox="0 0 1000 215" aria-hidden="true">
+      <path class="base" id="arcBase" pathLength="1"/>
+      <path class="done" id="arcDone" pathLength="1"/>
+      <g id="ticks"></g>
+      <circle class="sun" id="sun" r="12" cx="-50" cy="-50"/>
+      <path class="moon" id="moon" d="M 497.31 101.21 A 17 17 0 1 0 516.18 123.23 A 14.5 14.5 0 0 1 497.31 101.21 Z" style="display:none"/>
+    </svg>
+    <div class="next">
+      <div class="next-title"><span class="next-name" id="nextName"></span><span class="next-ar" id="nextAr"></span></div>
+      <div class="countdown" id="countdown"></div>
+      <div class="prog" id="prog"><span id="progBar"></span></div>
+    </div>
+  </section>
+
+  <section class="face" id="faceDigital"></section>
+  <section class="face" id="faceBoard"></section>
+  <section class="face" id="faceDial"></section>
+  <section class="face" id="faceArabic"></section>
+  <section class="times" id="times"></section>
+  <div class="footer-note" id="note"></div>
+</main>
+
+<!-- Start screen: one tap unlocks sound and keeps the screen awake -->
+<div class="overlay start show" id="start">
+  <div class="ar-big">الأذان</div>
+  <h1>Azan Display</h1>
+  <p id="startText">Tap once to switch on the Azan sound and keep the screen awake.</p>
+  <button class="btn" id="startBtn">Start</button>
+</div>
+
+<!-- Shown while the Azan plays -->
+<div class="overlay playing" id="playing">
+  <div class="ar-big" id="playAr"></div>
+  <div class="pname" id="playName"></div>
+  <div class="ptime" id="playTime"></div>
+  <div class="pulse"><span id="playProgress"></span></div>
+  <button class="btn ghost" id="stopBtn">Stop Azan</button>
+</div>
+
+<aside class="sheet" id="sheet" aria-label="Settings">
+  <div class="sheet-head"><h2>Settings</h2><button class="icon-btn" id="closeSettings" aria-label="Close settings"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+
+  <div class="group">
+    <h3>Display style</h3>
+    <div class="face-grid" id="faceGrid"></div>
+    <div class="row"><div class="field"><span>Change the display style by itself</span>
+      <select id="faceRotate"><option value="0">Off</option><option value="5">Every 5 minutes</option><option value="15">Every 15 minutes</option><option value="60">Every hour</option><option value="prayer">After each prayer</option></select></div></div>
+    <div class="hint">Tip: tap the screen icon at the top to flick through the styles.</div>
+  </div>
+
+  <div class="group">
+    <h3>Theme</h3>
+    <div class="swatches" id="swatches"></div>
+    <div class="row" id="customRow" style="display:none">
+      <div class="field"><span>Background</span><input type="color" id="customBg" value="#102A2E"></div>
+      <div class="field"><span>Accent</span><input type="color" id="customAccent" value="#E7B95C"></div>
+    </div>
+    <div class="hint">"Through the day" changes colour with each prayer: soft at Fajr, bright at midday, warm at Maghrib and deep blue at night.</div>
+    <div class="row"><label><input type="checkbox" id="lite"> Lite mode for older iPads</label></div>
+    <div class="hint">Keeps the look but stops anything moving all the time, so older iPads use less memory and stay open reliably. Switched on automatically for older iPads.</div>
+    <div class="row"><label><input type="checkbox" id="fxSky"> Glowing sky and stars at night</label></div>
+    <div class="row"><label><input type="checkbox" id="fxRosette"> Slowly turning geometric pattern</label></div>
+    <div class="row"><label><input type="checkbox" id="fxNames"> Show a Name of Allah</label></div>
+    <div class="row"><label><input type="checkbox" id="fxMihrab"> Mihrab arch around the clock</label></div>
+    <div class="row">
+      <div class="field"><span>Background pattern</span><select id="pattern"><option value="stars">Eight-point stars</option><option value="girih">Girih hexagons</option><option value="arches">Arches</option><option value="dots">Fine dots</option><option value="none">None</option></select></div>
+      <div class="field"><span>Pattern strength</span><input type="range" min="0.02" max="0.2" step="0.01" id="patStrength"></div>
+    </div>
+    <div class="row"><label><input type="checkbox" id="nightDim"> Dim the screen at night</label></div>
+    <div class="hint">Dims an hour after Isha and brightens again 30 minutes before Fajr.</div>
+  </div>
+
+  <div class="group">
+    <h3>Location</h3>
+    <button class="small-btn primary" id="geoBtn">Use this device's location</button>
+    <div class="row"><div class="field"><span>Or choose a city</span><select id="city"><option value="">Choose a city…</option><optgroup label="UK"><option value="57.1497,-2.0943">Aberdeen</option><option value="54.5973,-5.9301">Belfast</option><option value="52.4862,-1.8904">Birmingham</option><option value="53.7486,-2.4875">Blackburn</option><option value="53.5769,-2.4282">Bolton</option><option value="53.796,-1.7594">Bradford</option><option value="51.4545,-2.5879">Bristol</option><option value="52.2053,0.1218">Cambridge</option><option value="51.4816,-3.1791">Cardiff</option><option value="52.4068,-1.5197">Coventry</option><option value="52.9225,-1.4746">Derby</option><option value="53.691,-1.633">Dewsbury</option><option value="56.462,-2.9707">Dundee</option><option value="55.9533,-3.1883">Edinburgh</option><option value="55.8642,-4.2518">Glasgow</option><option value="53.6458,-1.785">Huddersfield</option><option value="53.8008,-1.5491">Leeds</option><option value="52.6369,-1.1398">Leicester</option><option value="53.4084,-2.9916">Liverpool</option><option value="51.5074,-0.1278">London</option><option value="51.8787,-0.42">Luton</option><option value="53.4808,-2.2426">Manchester</option><option value="52.0406,-0.7594">Milton Keynes</option><option value="54.9783,-1.6178">Newcastle</option><option value="52.9548,-1.1581">Nottingham</option><option value="53.5409,-2.1114">Oldham</option><option value="51.752,-1.2577">Oxford</option><option value="52.5695,-0.2405">Peterborough</option><option value="53.7632,-2.7031">Preston</option><option value="51.4543,-0.9781">Reading</option><option value="53.6097,-2.1561">Rochdale</option><option value="53.3811,-1.4701">Sheffield</option><option value="51.5105,-0.595">Slough</option><option value="50.9097,-1.4044">Southampton</option><option value="53.0027,-2.1794">Stoke-on-Trent</option><option value="51.5558,-1.7797">Swindon</option><option value="52.5862,-2.1288">Wolverhampton</option></optgroup><optgroup label="Worldwide"><option value="52.3676,4.9041">Amsterdam</option><option value="52.52,13.405">Berlin</option><option value="30.0444,31.2357">Cairo</option><option value="23.8103,90.4125">Dhaka</option><option value="25.2048,55.2708">Dubai</option><option value="33.6844,73.0479">Islamabad</option><option value="41.0082,28.9784">Istanbul</option><option value="-6.2088,106.8456">Jakarta</option><option value="24.8607,67.0011">Karachi</option><option value="3.139,101.6869">Kuala Lumpur</option><option value="31.5204,74.3587">Lahore</option><option value="24.4672,39.6111">Madinah</option><option value="21.4225,39.8262">Makkah</option><option value="33.1478,73.7519">Mirpur</option><option value="40.7128,-74.006">New York</option><option value="48.8566,2.3522">Paris</option><option value="24.8949,91.8687">Sylhet</option><option value="43.6532,-79.3832">Toronto</option></optgroup></select></div></div>
+    <div class="row">
+      <div class="field"><span>Latitude</span><input type="number" step="0.0001" id="lat" inputmode="decimal"></div>
+      <div class="field"><span>Longitude</span><input type="number" step="0.0001" id="lon" inputmode="decimal"></div>
+    </div>
+    <div class="row"><div class="field"><span>Place name shown on screen</span><input type="text" id="placeName" placeholder="e.g. Home"></div></div>
+    <div class="status" id="geoStatus"></div>
+  </div>
+
+  <div class="group">
+    <h3>Azan sound</h3>
+    <div class="row"><div class="field"><span>Azan voice</span><select id="voice"></select></div></div>
+    <div class="row"><div class="field"><span>Fajr Azan voice</span><select id="fajrVoice"></select></div></div>
+    <div class="row"><button class="small-btn" id="previewBtn">Preview this voice</button></div>
+    <div class="hint">Or add your own recording below and choose "Your own file" above.</div>
+    <div class="row"><div class="field"><span>Your own Azan</span><label class="small-btn file-btn" for="fileMain">Choose Azan file</label><input class="vh" type="file" id="fileMain" accept="audio/*,.mp3,.m4a,.aac,.wav"></div></div>
+    <div class="hint" id="mainName">No file chosen yet. A soft chime plays until you add one.</div>
+    <div class="row"><div class="field"><span>Fajr Azan (optional)</span><label class="small-btn file-btn" for="fileFajr">Choose Fajr Azan file</label><input class="vh" type="file" id="fileFajr" accept="audio/*,.mp3,.m4a,.aac,.wav"></div></div>
+    <div class="hint" id="fajrName">Uses the main Azan if left empty.</div>
+    <div class="row"><div class="field"><span>Volume</span><input type="range" min="0" max="1" step="0.05" id="vol"></div></div>
+    <div class="row"><div class="field"><span>Fajr volume</span><input type="range" min="0" max="1" step="0.05" id="fajrVol"></div></div>
+    <div class="row"><button class="small-btn" id="testBtn">Play Azan now</button><button class="small-btn" id="clearAudio">Remove saved Azan files</button></div>
+  </div>
+
+  <div class="group">
+    <h3>Prayer times</h3>
+    <div class="row"><div class="field"><span>Calculation method</span>
+      <select id="method">
+        <option value="MoonsightingCommittee">Moonsighting Committee</option>
+        <option value="MuslimWorldLeague">Muslim World League</option>
+        <option value="NorthAmerica">ISNA (North America)</option>
+        <option value="Egyptian">Egyptian General Authority</option>
+        <option value="Karachi">University of Islamic Sciences, Karachi</option>
+        <option value="UmmAlQura">Umm al-Qura, Makkah</option>
+        <option value="Dubai">Dubai</option>
+        <option value="Qatar">Qatar</option>
+        <option value="Kuwait">Kuwait</option>
+        <option value="Singapore">Singapore</option>
+        <option value="Turkey">Turkey (Diyanet)</option>
+        <option value="Tehran">Tehran</option>
+      </select></div></div>
+    <div class="row"><div class="field"><span>Asr time</span>
+      <select id="madhab"><option value="Shafi">Standard (Shafi'i, Maliki, Hanbali)</option><option value="Hanafi">Hanafi (later Asr)</option></select></div></div>
+    <div class="hint">Fine-tune any time in minutes to match your local mosque.</div>
+    <div class="adjust" id="adjust"></div>
+    <div class="row"><label><input type="checkbox" id="clock24"> 24-hour clock</label></div>
+  </div>
+
+  <div class="group">
+    <h3>Play the Azan for</h3>
+    <div class="toggles" id="toggles"></div>
+  </div>
+
+  <div class="group" style="border:none">
+    <div class="hint">Prayer times are calculated on this device, so they stay accurate year after year. Keep this screen open and the tablet plugged in.</div>
+  </div>
+</aside>
+
+<div class="face-toast" id="faceToast"></div>
+<audio id="player" preload="auto"></audio>
+
+<script>!function(t, e) {
+  "object" == typeof exports && "undefined" != typeof module ? e(exports) : "function" == typeof define && define.amd ? define(["exports"], e) : e((t = "undefined" != typeof globalThis ? globalThis : t || self).adhan = {});
+}(this, function(t) {
+  "use strict";
+  function e(t2, e2, n2) {
+    return (e2 = function(t3) {
+      var e3 = function(t4, e4) {
+        if ("object" != typeof t4 || !t4) return t4;
+        var n3 = t4[Symbol.toPrimitive];
+        if (void 0 !== n3) {
+          var r2 = n3.call(t4, e4);
+          if ("object" != typeof r2) return r2;
+          throw new TypeError("@@toPrimitive must return a primitive value.");
+        }
+        return ("string" === e4 ? String : Number)(t4);
+      }(t3, "string");
+      return "symbol" == typeof e3 ? e3 : e3 + "";
+    }(e2)) in t2 ? Object.defineProperty(t2, e2, { value: n2, enumerable: true, configurable: true, writable: true }) : t2[e2] = n2, t2;
+  }
+  function n(t2, e2) {
+    var n2 = Object.keys(t2);
+    if (Object.getOwnPropertySymbols) {
+      var r2 = Object.getOwnPropertySymbols(t2);
+      e2 && (r2 = r2.filter(function(e3) {
+        return Object.getOwnPropertyDescriptor(t2, e3).enumerable;
+      })), n2.push.apply(n2, r2);
+    }
+    return n2;
+  }
+  function r(t2) {
+    for (var r2 = 1; r2 < arguments.length; r2++) {
+      var i2 = null != arguments[r2] ? arguments[r2] : {};
+      r2 % 2 ? n(Object(i2), true).forEach(function(n2) {
+        e(t2, n2, i2[n2]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(t2, Object.getOwnPropertyDescriptors(i2)) : n(Object(i2)).forEach(function(e2) {
+        Object.defineProperty(t2, e2, Object.getOwnPropertyDescriptor(i2, e2));
+      });
+    }
+    return t2;
+  }
+  const i = { Shafi: "shafi", Hanafi: "hanafi" };
+  const a = { MiddleOfTheNight: "middleofthenight", SeventhOfTheNight: "seventhofthenight", TwilightAngle: "twilightangle", recommended: (t2) => t2.latitude > 48 ? a.SeventhOfTheNight : a.MiddleOfTheNight };
+  class s {
+    constructor(t2, e2) {
+      this.latitude = t2, this.longitude = e2;
+    }
+  }
+  const o = { Nearest: "nearest", Up: "up", None: "none" };
+  function h(t2, e2) {
+    const n2 = t2.getFullYear(), r2 = t2.getMonth(), i2 = t2.getDate() + e2, a2 = t2.getHours(), s2 = t2.getMinutes(), o2 = t2.getSeconds();
+    return new Date(n2, r2, i2, a2, s2, o2);
+  }
+  function u(t2, e2) {
+    return l(t2, 60 * e2);
+  }
+  function l(t2, e2) {
+    return new Date(t2.getTime() + 1e3 * e2);
+  }
+  function c(t2) {
+    let e2 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : o.Nearest;
+    const n2 = t2.getUTCSeconds();
+    let r2 = n2 >= 30 ? 60 - n2 : -1 * n2;
+    return e2 === o.Up ? r2 = 60 - n2 : e2 === o.None && (r2 = 0), l(t2, r2);
+  }
+  function d(t2) {
+    return t2 % 4 == 0 && (t2 % 100 != 0 || t2 % 400 == 0);
+  }
+  function g(t2) {
+    let e2 = 0;
+    const n2 = [31, d(t2.getFullYear()) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    for (let r2 = 0; r2 < t2.getMonth(); r2++) e2 += n2[r2];
+    return e2 += t2.getDate(), e2;
+  }
+  function m(t2) {
+    return t2 instanceof Date && !isNaN(t2.valueOf());
+  }
+  function f(t2) {
+    return t2 * Math.PI / 180;
+  }
+  function M(t2) {
+    return 180 * t2 / Math.PI;
+  }
+  function p(t2, e2) {
+    return t2 - e2 * Math.floor(t2 / e2);
+  }
+  function b(t2) {
+    return p(t2, 360);
+  }
+  const w = { General: "general", Ahmer: "ahmer", Abyad: "abyad" }, A = { meanSolarLongitude(t2) {
+    const e2 = t2;
+    return b(280.4664567 + 36000.76983 * e2 + 3032e-7 * Math.pow(e2, 2));
+  }, meanLunarLongitude: (t2) => b(218.3165 + 481267.8813 * t2), ascendingLunarNodeLongitude(t2) {
+    const e2 = t2;
+    return b(125.04452 - 1934.136261 * e2 + 20708e-7 * Math.pow(e2, 2) + Math.pow(e2, 3) / 45e4);
+  }, meanSolarAnomaly(t2) {
+    const e2 = t2;
+    return b(357.52911 + 35999.05029 * e2 - 1537e-7 * Math.pow(e2, 2));
+  }, solarEquationOfTheCenter(t2, e2) {
+    const n2 = t2, r2 = f(e2);
+    return (1.914602 - 4817e-6 * n2 - 14e-6 * Math.pow(n2, 2)) * Math.sin(r2) + (0.019993 - 101e-6 * n2) * Math.sin(2 * r2) + 289e-6 * Math.sin(3 * r2);
+  }, apparentSolarLongitude(t2, e2) {
+    const n2 = t2, r2 = 125.04 - 1934.136 * n2;
+    return b(e2 + A.solarEquationOfTheCenter(n2, A.meanSolarAnomaly(n2)) - 569e-5 - 478e-5 * Math.sin(f(r2)));
+  }, meanObliquityOfTheEcliptic(t2) {
+    const e2 = t2;
+    return 23.439291 - 0.013004167 * e2 - 1639e-10 * Math.pow(e2, 2) + 5036e-10 * Math.pow(e2, 3);
+  }, apparentObliquityOfTheEcliptic(t2, e2) {
+    const n2 = 125.04 - 1934.136 * t2;
+    return e2 + 256e-5 * Math.cos(f(n2));
+  }, meanSiderealTime(t2) {
+    const e2 = t2;
+    return b(280.46061837 + 360.98564736629 * (36525 * e2 + 2451545 - 2451545) + 387933e-9 * Math.pow(e2, 2) - Math.pow(e2, 3) / 3871e4);
+  }, nutationInLongitude(t2, e2, n2, r2) {
+    const i2 = e2, a2 = n2, s2 = r2;
+    return -17.2 / 3600 * Math.sin(f(s2)) - 1.32 / 3600 * Math.sin(2 * f(i2)) - 0.23 / 3600 * Math.sin(2 * f(a2)) + 0.21 / 3600 * Math.sin(2 * f(s2));
+  }, nutationInObliquity(t2, e2, n2, r2) {
+    const i2 = e2, a2 = n2, s2 = r2;
+    return 9.2 / 3600 * Math.cos(f(s2)) + 0.57 / 3600 * Math.cos(2 * f(i2)) + 0.1 / 3600 * Math.cos(2 * f(a2)) - 0.09 / 3600 * Math.cos(2 * f(s2));
+  }, altitudeOfCelestialBody(t2, e2, n2) {
+    const r2 = t2, i2 = e2, a2 = n2, s2 = Math.sin(f(r2)) * Math.sin(f(i2)), o2 = Math.cos(f(r2)) * Math.cos(f(i2)) * Math.cos(f(a2));
+    return M(Math.asin(s2 + o2));
+  }, approximateTransit(t2, e2, n2) {
+    const r2 = t2, i2 = p((n2 + -1 * r2 - e2) / 360, 1), a2 = p((12 - r2 / 15) / 24, 1);
+    return i2 - a2 > 0.5 ? i2 - 1 : a2 - i2 > 0.5 ? i2 + 1 : i2;
+  }, correctedTransit(t2, e2, n2, r2, i2, a2) {
+    const s2 = t2, o2 = r2, h2 = i2, u2 = a2, l2 = -1 * e2, c2 = b(n2 + 360.985647 * s2), d2 = b(A.interpolateAngles(o2, h2, u2, s2));
+    var g2;
+    return 24 * (s2 + ((g2 = c2 - l2 - d2) >= -180 && g2 <= 180 ? g2 : g2 - 360 * Math.round(g2 / 360)) / -360);
+  }, correctedHourAngle(t2, e2, n2, r2, i2, a2, s2, o2, h2, u2, l2) {
+    const c2 = t2, d2 = e2, g2 = i2, m2 = a2, p2 = s2, w2 = o2, j2 = h2, T2 = u2, S2 = l2, v2 = -1 * n2.longitude, y2 = Math.sin(f(d2)) - Math.sin(f(n2.latitude)) * Math.sin(f(j2)), D2 = Math.cos(f(n2.latitude)) * Math.cos(f(j2)), O2 = M(Math.acos(y2 / D2)), N2 = r2 ? c2 + O2 / 360 : c2 - O2 / 360, P2 = b(g2 + 360.985647 * N2), C2 = b(A.interpolateAngles(m2, p2, w2, N2)), L2 = A.interpolate(j2, T2, S2, N2), F = P2 - v2 - C2;
+    return 24 * (N2 + (A.altitudeOfCelestialBody(n2.latitude, L2, F) - d2) / (360 * Math.cos(f(L2)) * Math.cos(f(n2.latitude)) * Math.sin(f(F))));
+  }, interpolate(t2, e2, n2, r2) {
+    const i2 = t2 - e2, a2 = n2 - t2;
+    return t2 + r2 / 2 * (i2 + a2 + r2 * (a2 - i2));
+  }, interpolateAngles(t2, e2, n2, r2) {
+    const i2 = b(t2 - e2), a2 = b(n2 - t2);
+    return t2 + r2 / 2 * (i2 + a2 + r2 * (a2 - i2));
+  }, julianDay(t2, e2, n2) {
+    let r2 = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 0;
+    const i2 = Math.trunc, a2 = i2(e2 > 2 ? t2 : t2 - 1), s2 = i2(e2 > 2 ? e2 : e2 + 12), o2 = n2 + r2 / 24, h2 = i2(a2 / 100), u2 = i2(2 - h2 + i2(h2 / 4));
+    return i2(365.25 * (a2 + 4716)) + i2(30.6001 * (s2 + 1)) + o2 + u2 - 1524.5;
+  }, julianCentury: (t2) => (t2 - 2451545) / 36525, seasonAdjustedMorningTwilight(t2, e2, n2, r2) {
+    const i2 = 75 + 28.65 / 55 * Math.abs(t2), a2 = 75 + 19.44 / 55 * Math.abs(t2), s2 = 75 + 32.74 / 55 * Math.abs(t2), o2 = 75 + 48.1 / 55 * Math.abs(t2), h2 = function() {
+      const r3 = A.daysSinceSolstice(e2, n2, t2);
+      return r3 < 91 ? i2 + (a2 - i2) / 91 * r3 : r3 < 137 ? a2 + (s2 - a2) / 46 * (r3 - 91) : r3 < 183 ? s2 + (o2 - s2) / 46 * (r3 - 137) : r3 < 229 ? o2 + (s2 - o2) / 46 * (r3 - 183) : r3 < 275 ? s2 + (a2 - s2) / 46 * (r3 - 229) : a2 + (i2 - a2) / 91 * (r3 - 275);
+    }();
+    return l(r2, Math.round(-60 * h2));
+  }, seasonAdjustedEveningTwilight(t2, e2, n2, r2, i2) {
+    let a2, s2, o2, h2;
+    i2 === w.Ahmer ? (a2 = 62 + 17.4 / 55 * Math.abs(t2), s2 = 62 - 7.16 / 55 * Math.abs(t2), o2 = 62 + 5.12 / 55 * Math.abs(t2), h2 = 62 + 19.44 / 55 * Math.abs(t2)) : i2 === w.Abyad ? (a2 = 75 + 25.6 / 55 * Math.abs(t2), s2 = 75 + 7.16 / 55 * Math.abs(t2), o2 = 75 + 36.84 / 55 * Math.abs(t2), h2 = 75 + 1.488 * Math.abs(t2)) : (a2 = 75 + 25.6 / 55 * Math.abs(t2), s2 = 75 + 2.05 / 55 * Math.abs(t2), o2 = 75 - 9.21 / 55 * Math.abs(t2), h2 = 75 + 6.14 / 55 * Math.abs(t2));
+    const u2 = function() {
+      const r3 = A.daysSinceSolstice(e2, n2, t2);
+      return r3 < 91 ? a2 + (s2 - a2) / 91 * r3 : r3 < 137 ? s2 + (o2 - s2) / 46 * (r3 - 91) : r3 < 183 ? o2 + (h2 - o2) / 46 * (r3 - 137) : r3 < 229 ? h2 + (o2 - h2) / 46 * (r3 - 183) : r3 < 275 ? o2 + (s2 - o2) / 46 * (r3 - 229) : s2 + (a2 - s2) / 91 * (r3 - 275);
+    }();
+    return l(r2, Math.round(60 * u2));
+  }, daysSinceSolstice(t2, e2, n2) {
+    let r2;
+    const i2 = d(e2) ? 173 : 172, a2 = d(e2) ? 366 : 365;
+    return n2 >= 0 ? (r2 = t2 + 10, r2 >= a2 && (r2 -= a2)) : (r2 = t2 - i2, r2 < 0 && (r2 += a2)), r2;
+  } };
+  class j {
+    constructor(t2) {
+      const e2 = A.julianCentury(t2), n2 = A.meanSolarLongitude(e2), r2 = A.meanLunarLongitude(e2), i2 = A.ascendingLunarNodeLongitude(e2), a2 = f(A.apparentSolarLongitude(e2, n2)), s2 = A.meanSiderealTime(e2), o2 = A.nutationInLongitude(e2, n2, r2, i2), h2 = A.nutationInObliquity(e2, n2, r2, i2), u2 = A.meanObliquityOfTheEcliptic(e2), l2 = f(A.apparentObliquityOfTheEcliptic(e2, u2));
+      this.declination = M(Math.asin(Math.sin(l2) * Math.sin(a2))), this.rightAscension = b(M(Math.atan2(Math.cos(l2) * Math.sin(a2), Math.cos(a2)))), this.apparentSiderealTime = s2 + 3600 * o2 * Math.cos(f(u2 + h2)) / 3600;
+    }
+  }
+  class T {
+    constructor(t2, e2) {
+      const n2 = A.julianDay(t2.getFullYear(), t2.getMonth() + 1, t2.getDate(), 0);
+      this.observer = e2, this.solar = new j(n2), this.prevSolar = new j(n2 - 1), this.nextSolar = new j(n2 + 1);
+      const r2 = A.approximateTransit(e2.longitude, this.solar.apparentSiderealTime, this.solar.rightAscension), i2 = -50 / 60;
+      this.approxTransit = r2, this.transit = A.correctedTransit(r2, e2.longitude, this.solar.apparentSiderealTime, this.solar.rightAscension, this.prevSolar.rightAscension, this.nextSolar.rightAscension), this.sunrise = A.correctedHourAngle(r2, i2, e2, false, this.solar.apparentSiderealTime, this.solar.rightAscension, this.prevSolar.rightAscension, this.nextSolar.rightAscension, this.solar.declination, this.prevSolar.declination, this.nextSolar.declination), this.sunset = A.correctedHourAngle(r2, i2, e2, true, this.solar.apparentSiderealTime, this.solar.rightAscension, this.prevSolar.rightAscension, this.nextSolar.rightAscension, this.solar.declination, this.prevSolar.declination, this.nextSolar.declination);
+    }
+    hourAngle(t2, e2) {
+      return A.correctedHourAngle(this.approxTransit, t2, this.observer, e2, this.solar.apparentSiderealTime, this.solar.rightAscension, this.prevSolar.rightAscension, this.nextSolar.rightAscension, this.solar.declination, this.prevSolar.declination, this.nextSolar.declination);
+    }
+    afternoon(t2) {
+      const e2 = Math.abs(this.observer.latitude - this.solar.declination), n2 = t2 + Math.tan(f(e2)), r2 = M(Math.atan(1 / n2));
+      return this.hourAngle(r2, true);
+    }
+  }
+  const S = { AqrabBalad: "AqrabBalad", AqrabYaum: "AqrabYaum", Unresolved: "Unresolved" }, v = (t2) => !isNaN(t2.sunrise) && !isNaN(t2.sunset), y = function(t2, e2) {
+    let n2 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 1, r2 = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 1;
+    if (n2 > Math.ceil(182.5)) return null;
+    const i2 = new Date(e2.getTime());
+    i2.setDate(i2.getDate() + r2 * n2);
+    const a2 = h(i2, 1), s2 = new T(i2, t2), o2 = new T(a2, t2);
+    return v(s2) && v(o2) ? { date: e2, tomorrow: a2, coordinates: t2, solarTime: s2, tomorrowSolarTime: o2 } : y(t2, e2, n2 + (r2 > 0 ? 0 : 1), -r2);
+  }, D = (t2, e2, n2) => {
+    const i2 = new T(e2, r(r({}, t2), {}, { latitude: n2 })), a2 = h(e2, 1), o2 = new T(a2, r(r({}, t2), {}, { latitude: n2 }));
+    return v(i2) && v(o2) ? { date: e2, tomorrow: a2, coordinates: new s(n2, t2.longitude), solarTime: i2, tomorrowSolarTime: o2 } : Math.abs(n2) >= 65 ? D(t2, e2, n2 - 0.5 * Math.sign(n2)) : null;
+  };
+  class O {
+    constructor(t2) {
+      let n2 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0, r2 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 0, s2 = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 0, h2 = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : 0;
+      e(this, "madhab", i.Shafi), e(this, "highLatitudeRule", a.MiddleOfTheNight), e(this, "adjustments", { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 }), e(this, "methodAdjustments", { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 }), e(this, "polarCircleResolution", S.Unresolved), e(this, "rounding", o.Nearest), e(this, "shafaq", w.General), this.method = t2, this.fajrAngle = n2, this.ishaAngle = r2, this.ishaInterval = s2, this.maghribAngle = h2, null === this.method && (this.method = "Other");
+    }
+    nightPortions() {
+      switch (this.highLatitudeRule) {
+        case a.MiddleOfTheNight:
+          return { fajr: 0.5, isha: 0.5 };
+        case a.SeventhOfTheNight:
+          return { fajr: 1 / 7, isha: 1 / 7 };
+        case a.TwilightAngle:
+          return { fajr: this.fajrAngle / 60, isha: this.ishaAngle / 60 };
+        default:
+          throw "Invalid high latitude rule found when attempting to compute night portions: ".concat(this.highLatitudeRule);
+      }
+    }
+  }
+  const N = { MuslimWorldLeague() {
+    const t2 = new O("MuslimWorldLeague", 18, 17);
+    return t2.methodAdjustments.dhuhr = 1, t2;
+  }, Egyptian() {
+    const t2 = new O("Egyptian", 19.5, 17.5);
+    return t2.methodAdjustments.dhuhr = 1, t2;
+  }, Karachi() {
+    const t2 = new O("Karachi", 18, 18);
+    return t2.methodAdjustments.dhuhr = 1, t2;
+  }, UmmAlQura: () => new O("UmmAlQura", 18.5, 0, 90), Dubai() {
+    const t2 = new O("Dubai", 18.2, 18.2);
+    return t2.methodAdjustments = r(r({}, t2.methodAdjustments), {}, { sunrise: -3, dhuhr: 3, asr: 3, maghrib: 3 }), t2;
+  }, MoonsightingCommittee() {
+    const t2 = new O("MoonsightingCommittee", 18, 18);
+    return t2.methodAdjustments = r(r({}, t2.methodAdjustments), {}, { dhuhr: 5, maghrib: 3 }), t2;
+  }, NorthAmerica() {
+    const t2 = new O("NorthAmerica", 15, 15);
+    return t2.methodAdjustments.dhuhr = 1, t2;
+  }, Kuwait: () => new O("Kuwait", 18, 17.5), Qatar: () => new O("Qatar", 18, 0, 90), Singapore() {
+    const t2 = new O("Singapore", 20, 18);
+    return t2.methodAdjustments.dhuhr = 1, t2.rounding = o.Up, t2;
+  }, Tehran: () => new O("Tehran", 17.7, 14, 0, 4.5), Turkey() {
+    const t2 = new O("Turkey", 18, 17);
+    return t2.methodAdjustments = r(r({}, t2.methodAdjustments), {}, { sunrise: -7, dhuhr: 5, asr: 4, maghrib: 7 }), t2;
+  }, Other: () => new O("Other", 0, 0) }, P = { Fajr: "fajr", Sunrise: "sunrise", Dhuhr: "dhuhr", Asr: "asr", Maghrib: "maghrib", Isha: "isha", None: "none" };
+  class C {
+    constructor(t2) {
+      return this.hours = Math.floor(t2), this.minutes = Math.floor(60 * (t2 - this.hours)), this.seconds = Math.floor(60 * (t2 - (this.hours + this.minutes / 60)) * 60), this;
+    }
+    utcDate(t2, e2, n2) {
+      return new Date(Date.UTC(t2, e2, n2, this.hours, this.minutes, this.seconds));
+    }
+  }
+  class L {
+    constructor(t2, e2, n2) {
+      this.coordinates = t2, this.date = e2, this.calculationParameters = n2;
+      let r2, a2, s2, o2, d2, f2, M2, p2, b2 = new T(e2, t2);
+      s2 = new C(b2.transit).utcDate(e2.getFullYear(), e2.getMonth(), e2.getDate()), a2 = new C(b2.sunrise).utcDate(e2.getFullYear(), e2.getMonth(), e2.getDate()), d2 = new C(b2.sunset).utcDate(e2.getFullYear(), e2.getMonth(), e2.getDate());
+      const w2 = h(e2, 1);
+      let j2 = new T(w2, t2);
+      const v2 = n2.polarCircleResolution;
+      if ((!m(a2) || !m(d2) || isNaN(j2.sunrise)) && v2 !== S.Unresolved) {
+        const n3 = ((t3, e3, n4) => {
+          const r4 = { date: e3, tomorrow: h(e3, 1), coordinates: n4, solarTime: new T(e3, n4), tomorrowSolarTime: new T(h(e3, 1), n4) };
+          switch (t3) {
+            case S.AqrabYaum:
+              return y(n4, e3) || r4;
+            case S.AqrabBalad: {
+              const t4 = n4.latitude;
+              return D(n4, e3, t4 - 0.5 * Math.sign(t4)) || r4;
+            }
+            default:
+              return r4;
+          }
+        })(v2, e2, t2);
+        b2 = n3.solarTime, j2 = n3.tomorrowSolarTime;
+        const r3 = [e2.getFullYear(), e2.getMonth(), e2.getDate()];
+        s2 = new C(b2.transit).utcDate(...r3), a2 = new C(b2.sunrise).utcDate(...r3), d2 = new C(b2.sunset).utcDate(...r3);
+      }
+      o2 = new C(b2.afternoon(function(t3) {
+        switch (t3) {
+          case i.Shafi:
+            return 1;
+          case i.Hanafi:
+            return 2;
+          default:
+            throw "Invalid Madhab";
+        }
+      }(n2.madhab))).utcDate(e2.getFullYear(), e2.getMonth(), e2.getDate());
+      const O2 = new C(j2.sunrise).utcDate(w2.getFullYear(), w2.getMonth(), w2.getDate()), N2 = (Number(O2) - Number(d2)) / 1e3;
+      r2 = new C(b2.hourAngle(-1 * n2.fajrAngle, false)).utcDate(e2.getFullYear(), e2.getMonth(), e2.getDate()), "MoonsightingCommittee" === n2.method && t2.latitude >= 55 && (p2 = N2 / 7, r2 = l(a2, -p2));
+      const P2 = function() {
+        if ("MoonsightingCommittee" === n2.method) return A.seasonAdjustedMorningTwilight(t2.latitude, g(e2), e2.getFullYear(), a2);
+        {
+          const t3 = n2.nightPortions().fajr;
+          return p2 = t3 * N2, l(a2, -p2);
+        }
+      }();
+      if ((isNaN(r2.getTime()) || P2 > r2) && (r2 = P2), n2.ishaInterval > 0) M2 = u(d2, n2.ishaInterval);
+      else {
+        M2 = new C(b2.hourAngle(-1 * n2.ishaAngle, true)).utcDate(e2.getFullYear(), e2.getMonth(), e2.getDate()), "MoonsightingCommittee" === n2.method && t2.latitude >= 55 && (p2 = N2 / 7, M2 = l(d2, p2));
+        const r3 = function() {
+          if ("MoonsightingCommittee" === n2.method) return A.seasonAdjustedEveningTwilight(t2.latitude, g(e2), e2.getFullYear(), d2, n2.shafaq);
+          {
+            const t3 = n2.nightPortions().isha;
+            return p2 = t3 * N2, l(d2, p2);
+          }
+        }();
+        (isNaN(M2.getTime()) || r3 < M2) && (M2 = r3);
+      }
+      if (f2 = d2, n2.maghribAngle) {
+        const t3 = new C(b2.hourAngle(-1 * n2.maghribAngle, true)).utcDate(e2.getFullYear(), e2.getMonth(), e2.getDate());
+        d2 < t3 && M2 > t3 && (f2 = t3);
+      }
+      const L2 = (n2.adjustments.fajr || 0) + (n2.methodAdjustments.fajr || 0), F = (n2.adjustments.sunrise || 0) + (n2.methodAdjustments.sunrise || 0), q = (n2.adjustments.dhuhr || 0) + (n2.methodAdjustments.dhuhr || 0), Y = (n2.adjustments.asr || 0) + (n2.methodAdjustments.asr || 0), x = (n2.adjustments.maghrib || 0) + (n2.methodAdjustments.maghrib || 0), I = (n2.adjustments.isha || 0) + (n2.methodAdjustments.isha || 0);
+      this.fajr = c(u(r2, L2), n2.rounding), this.sunrise = c(u(a2, F), n2.rounding), this.dhuhr = c(u(s2, q), n2.rounding), this.asr = c(u(o2, Y), n2.rounding), this.sunset = c(d2, n2.rounding), this.maghrib = c(u(f2, x), n2.rounding), this.isha = c(u(M2, I), n2.rounding);
+    }
+    timeForPrayer(t2) {
+      return t2 === P.Fajr ? this.fajr : t2 === P.Sunrise ? this.sunrise : t2 === P.Dhuhr ? this.dhuhr : t2 === P.Asr ? this.asr : t2 === P.Maghrib ? this.maghrib : t2 === P.Isha ? this.isha : null;
+    }
+    currentPrayer() {
+      let t2 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : /* @__PURE__ */ new Date();
+      return t2 >= this.isha ? P.Isha : t2 >= this.maghrib ? P.Maghrib : t2 >= this.asr ? P.Asr : t2 >= this.dhuhr ? P.Dhuhr : t2 >= this.sunrise ? P.Sunrise : t2 >= this.fajr ? P.Fajr : P.None;
+    }
+    nextPrayer() {
+      let t2 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : /* @__PURE__ */ new Date();
+      return t2 >= this.isha ? P.None : t2 >= this.maghrib ? P.Isha : t2 >= this.asr ? P.Maghrib : t2 >= this.dhuhr ? P.Asr : t2 >= this.sunrise ? P.Dhuhr : t2 >= this.fajr ? P.Sunrise : P.Fajr;
+    }
+  }
+  t.CalculationMethod = N, t.CalculationParameters = O, t.Coordinates = s, t.HighLatitudeRule = a, t.Madhab = i, t.PolarCircleResolution = S, t.Prayer = P, t.PrayerTimes = L, t.Qibla = function(t2) {
+    const e2 = new s(21.4225241, 39.8261818), n2 = Math.sin(f(e2.longitude) - f(t2.longitude)), r2 = Math.cos(f(t2.latitude)) * Math.tan(f(e2.latitude)), i2 = Math.sin(f(t2.latitude)) * Math.cos(f(e2.longitude) - f(t2.longitude));
+    return b(M(Math.atan2(n2, r2 - i2)));
+  }, t.Rounding = o, t.Shafaq = w, t.SunnahTimes = class {
+    constructor(t2) {
+      const e2 = h(t2.date, 1), n2 = (new L(t2.coordinates, e2, t2.calculationParameters).fajr.getTime() - t2.maghrib.getTime()) / 1e3;
+      this.middleOfTheNight = c(l(t2.maghrib, n2 / 2)), this.lastThirdOfTheNight = c(l(t2.maghrib, n2 * (2 / 3)));
+    }
+  };
+});
+</script>
+<script>window.addEventListener("error", (e) => {
+  const n = document.getElementById("note");
+  if (n) n.textContent = "Something went wrong: " + (e.message || "unknown error");
+});
+(function() {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const PRAYERS = [
+    { k: "fajr", en: "Fajr", ar: "\u0627\u0644\u0641\u062C\u0631" },
+    { k: "sunrise", en: "Sunrise", ar: "\u0627\u0644\u0634\u0631\u0648\u0642", noAzan: true },
+    { k: "dhuhr", en: "Dhuhr", ar: "\u0627\u0644\u0638\u0647\u0631" },
+    { k: "asr", en: "Asr", ar: "\u0627\u0644\u0639\u0635\u0631" },
+    { k: "maghrib", en: "Maghrib", ar: "\u0627\u0644\u0645\u063A\u0631\u0628" },
+    { k: "isha", en: "Isha", ar: "\u0627\u0644\u0639\u0634\u0627\u0621" }
+  ];
+  const AZAN = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
+  const THEMES = {
+    midnight: { n: "Midnight", g: "dark", bg: "#0E1A2B", bg2: "#15243A", ink: "#EFE8D8", muted: "#8D99AB", accent: "#D6B36E", grad: "radial-gradient(ellipse at 50% -10%,#21396A 0%,transparent 60%),radial-gradient(ellipse at 100% 110%,#1B2346 0%,transparent 55%)", aura: "radial-gradient(circle at 25% 30%,rgba(214,179,110,.09),transparent 40%),radial-gradient(circle at 75% 65%,rgba(70,110,200,.12),transparent 45%)" },
+    madinah: { n: "Madinah", g: "dark", bg: "#08241B", bg2: "#0F3226", ink: "#F3EEDC", muted: "#8FAE9E", accent: "#E6C37A", grad: "radial-gradient(ellipse at 50% -5%,#145A3E 0%,transparent 62%),radial-gradient(ellipse at 0% 100%,#0C3A2A 0%,transparent 50%)", aura: "radial-gradient(circle at 70% 25%,rgba(230,195,122,.12),transparent 42%),radial-gradient(circle at 20% 75%,rgba(40,170,110,.13),transparent 45%)" },
+    royal: { n: "Royal navy", g: "dark", bg: "#0A1236", bg2: "#111B47", ink: "#F4EEDD", muted: "#97A0C6", accent: "#EBC669", grad: "radial-gradient(ellipse at 50% 0%,#1D2A6E 0%,transparent 60%),radial-gradient(circle at 90% 90%,#2A1D5E 0%,transparent 45%)", aura: "radial-gradient(circle at 30% 70%,rgba(235,198,105,.10),transparent 40%),radial-gradient(circle at 80% 20%,rgba(120,100,230,.14),transparent 45%)" },
+    nebula: { n: "Nebula", g: "dark", bg: "#120E29", bg2: "#1B1538", ink: "#F3ECF8", muted: "#A79CC4", accent: "#F4B6D6", grad: "radial-gradient(ellipse at 20% 10%,#3B1E5C 0%,transparent 55%),radial-gradient(ellipse at 85% 85%,#16306A 0%,transparent 55%)", aura: "radial-gradient(circle at 30% 30%,rgba(244,140,200,.16),transparent 40%),radial-gradient(circle at 75% 70%,rgba(90,140,255,.16),transparent 45%),radial-gradient(circle at 60% 15%,rgba(160,110,255,.10),transparent 35%)" },
+    sunset: { n: "Sunset", g: "dark", bg: "#241030", bg2: "#331843", ink: "#FBEDE2", muted: "#C49FB1", accent: "#FFB36B", grad: "linear-gradient(180deg,#1E0D2C 0%,#3A1640 55%,#6B2A3E 85%,#9A4A3A 100%)", aura: "radial-gradient(ellipse at 50% 105%,rgba(255,160,90,.30),transparent 50%)" },
+    lantern: { n: "Ramadan lanterns", g: "dark", bg: "#170D07", bg2: "#22140B", ink: "#FBEBD3", muted: "#B79877", accent: "#FFB547", grad: "radial-gradient(ellipse at 50% 0%,#3A2210 0%,transparent 60%)", aura: "radial-gradient(circle at 15% 25%,rgba(255,170,60,.16),transparent 22%),radial-gradient(circle at 85% 30%,rgba(255,130,50,.13),transparent 24%),radial-gradient(circle at 50% 85%,rgba(255,190,90,.10),transparent 30%)" },
+    kiswa: { n: "Kiswa", g: "dark", bg: "#0C0C0D", bg2: "#18181A", ink: "#EFE9DC", muted: "#8E8A80", accent: "#C9A24B", grad: "radial-gradient(ellipse at 50% 0%,#2A241A 0%,transparent 65%)", aura: "radial-gradient(circle at 50% 40%,rgba(201,162,75,.08),transparent 45%)" },
+    oasis: { n: "Oasis", g: "dark", bg: "#062A2D", bg2: "#0B373B", ink: "#EAF6F2", muted: "#82AAA6", accent: "#F4D58D", grad: "radial-gradient(ellipse at 50% 0%,#0F4D50 0%,transparent 60%),radial-gradient(circle at 100% 100%,#0A3A2E 0%,transparent 50%)", aura: "radial-gradient(circle at 25% 65%,rgba(80,220,200,.12),transparent 42%),radial-gradient(circle at 80% 25%,rgba(244,213,141,.10),transparent 40%)" },
+    emerald: { n: "Emerald", g: "dark", bg: "#0E2722", bg2: "#153630", ink: "#F2ECDF", muted: "#8DA79C", accent: "#CFAE66", grad: "radial-gradient(ellipse at 50% 0%,#1A4A40 0%,transparent 62%)" },
+    isfahan: { n: "Isfahan", g: "dark", bg: "#14244F", bg2: "#1B2F63", ink: "#F3EFE6", muted: "#97A3C4", accent: "#5CC3C9", grad: "radial-gradient(ellipse at 50% 0%,#23408A 0%,transparent 62%),radial-gradient(circle at 0% 100%,#103A5A 0%,transparent 45%)", aura: "radial-gradient(circle at 70% 60%,rgba(92,195,201,.13),transparent 42%)" },
+    ottoman: { n: "Ottoman", g: "dark", bg: "#3A0F14", bg2: "#4A161C", ink: "#F6E9DC", muted: "#C29A93", accent: "#E2B65C", grad: "radial-gradient(ellipse at 50% 0%,#5E1C26 0%,transparent 65%)" },
+    amethyst: { n: "Amethyst", g: "dark", bg: "#1E1530", bg2: "#2A1F42", ink: "#F1EAF7", muted: "#A598BB", accent: "#C6A8F2", grad: "linear-gradient(160deg,#1E1530 0%,#2B1A3F 100%)" },
+    rose: { n: "Rose", g: "dark", bg: "#2A1720", bg2: "#3A2130", ink: "#F5E8E6", muted: "#B3959D", accent: "#E8A9A0", grad: "radial-gradient(ellipse at 50% 0%,#46253A 0%,transparent 62%)" },
+    sahara: { n: "Sahara dusk", g: "dark", bg: "#2A1912", bg2: "#3A2419", ink: "#F6E7D6", muted: "#B79A82", accent: "#F0A35E", grad: "linear-gradient(170deg,#24160F 0%,#3D2216 60%,#5A2E1C 100%)" },
+    moonlight: { n: "Moonlight", g: "dark", bg: "#15181E", bg2: "#1E222A", ink: "#E6E9EE", muted: "#8C939E", accent: "#C9D2DE", grad: "radial-gradient(ellipse at 70% 0%,#2A3140 0%,transparent 60%)" },
+    deepsea: { n: "Deep sea", g: "dark", bg: "#06202A", bg2: "#0B2E3B", ink: "#E4F2F1", muted: "#7FA3A6", accent: "#4FD1C5", grad: "linear-gradient(180deg,#06202A 0%,#0A3442 100%)", aura: "radial-gradient(circle at 50% 110%,rgba(79,209,197,.14),transparent 50%)" },
+    aurora: { n: "Aurora", g: "dark", bg: "#0D1B2A", bg2: "#152536", ink: "#EEF6F2", muted: "#92AAB0", accent: "#8FE3C4", grad: "linear-gradient(160deg,#0D1B2A 0%,#123B3A 55%,#2B2A55 100%)", aura: "radial-gradient(ellipse at 30% 20%,rgba(143,227,196,.16),transparent 40%),radial-gradient(ellipse at 75% 30%,rgba(150,120,255,.12),transparent 40%)" },
+    ivory: { n: "Ivory & gold", g: "light", bg: "#FAF6EE", bg2: "#F1EBDF", ink: "#2A2418", muted: "#8A7E68", accent: "#A8812F", grad: "radial-gradient(ellipse at 50% 0%,#FFFFFF 0%,transparent 60%)", aura: "radial-gradient(circle at 75% 25%,rgba(214,175,90,.14),transparent 40%)" },
+    andalus: { n: "Andalus", g: "light", bg: "#F7ECDD", bg2: "#EFDFC9", ink: "#3A2418", muted: "#8E705A", accent: "#B4532A", grad: "radial-gradient(ellipse at 50% 0%,#FFF6EA 0%,transparent 60%),radial-gradient(circle at 100% 100%,#F1D3B6 0%,transparent 45%)" },
+    dawn: { n: "Dawn", g: "light", bg: "#F3E3DD", bg2: "#E9DDEA", ink: "#2D2440", muted: "#7C6F8C", accent: "#B5577A", grad: "linear-gradient(160deg,#F6E6DE 0%,#E6DDEE 100%)", aura: "radial-gradient(circle at 20% 80%,rgba(255,180,160,.25),transparent 40%)" },
+    rosewater: { n: "Rosewater", g: "light", bg: "#FBEFEF", bg2: "#F3E2E3", ink: "#3A2228", muted: "#93737A", accent: "#B04A5A", grad: "radial-gradient(ellipse at 50% 0%,#FFFFFF 0%,transparent 55%),radial-gradient(circle at 0% 100%,#F6D7DC 0%,transparent 45%)" },
+    desert: { n: "Desert", g: "light", bg: "#EEE2CB", bg2: "#E4D5B8", ink: "#33281B", muted: "#86735A", accent: "#256B6E", grad: "linear-gradient(180deg,#F4EBD8 0%,#E8D7B6 100%)" },
+    alhambra: { n: "Alhambra", g: "light", bg: "#F4EEE2", bg2: "#EAE2D2", ink: "#22303D", muted: "#7D8590", accent: "#1F5C8B", grad: "radial-gradient(ellipse at 50% 0%,#FFFFFF 0%,transparent 60%)" },
+    skyline: { n: "Clear sky", g: "light", bg: "#EAF1FA", bg2: "#DCE7F5", ink: "#1C2B44", muted: "#6D7E98", accent: "#2D5DA8", grad: "linear-gradient(180deg,#F5F9FF 0%,#DCE8F7 100%)", aura: "radial-gradient(circle at 80% 15%,rgba(255,220,140,.30),transparent 30%)" },
+    mint: { n: "Mint", g: "light", bg: "#E8F5EE", bg2: "#DAEDE2", ink: "#143326", muted: "#638676", accent: "#1C7C5A", grad: "radial-gradient(ellipse at 50% 0%,#F7FFFA 0%,transparent 60%)" },
+    sage: { n: "Sage", g: "light", bg: "#E6ECE2", bg2: "#DCE4D7", ink: "#22301F", muted: "#6E7F69", accent: "#4E7A4B" },
+    turquoise: { n: "Turquoise", g: "light", bg: "#E4F2F0", bg2: "#D6EAE7", ink: "#123A3F", muted: "#5E7F82", accent: "#0F7C80", grad: "radial-gradient(ellipse at 50% 0%,#F4FFFD 0%,transparent 60%)" },
+    lavender: { n: "Lavender", g: "light", bg: "#EEEAF6", bg2: "#E3DDF0", ink: "#2B2545", muted: "#7B7397", accent: "#6F57B8", grad: "linear-gradient(160deg,#F1EDF8 0%,#E4E0F2 100%)" }
+  };
+  const SPECIAL = [
+    { k: "cycle", n: "Through the day", chip: "linear-gradient(90deg,#E6DDEE,#FAF6EE,#EEE2CB,#5A2E1C,#0E1A2B)", a: "#D6B36E" },
+    { k: "auto", n: "Match device", chip: "linear-gradient(135deg,#F2F1EC 50%,#121820 50%)", a: "#6FB3AE" },
+    { k: "custom", n: "Your colours", chip: null, a: null }
+  ];
+  function hexRgb(h) { h = String(h || "#000").replace("#", ""); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; const n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function rgba(h, a) { const c = hexRgb(h); return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
+  function mix(h1, h2, t) { const a = hexRgb(h1), b = hexRgb(h2); return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join(""); }
+  function isLight(h) { const c = hexRgb(h); return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) > 150; }
+  function customTheme() {
+    const c = S.custom || {}, bg = c.bg || "#102A2E", accent = c.accent || "#E7B95C", light = isLight(bg);
+    const ink = light ? "#1F2328" : "#F3EEE4";
+    return { bg: bg, bg2: mix(bg, ink, 0.07), ink: ink, muted: mix(ink, bg, 0.45), accent: accent, grad: "radial-gradient(ellipse at 50% 0%," + mix(bg, ink, 0.08) + " 0%," + bg + " 65%)" };
+  }
+  function cycleKey(now) {
+    const T = timesFor(now);
+    if (!T) return "midnight";
+    if (now < T.fajr || now >= T.isha) return "midnight";
+    if (now < T.sunrise) return "dawn";
+    if (now < T.dhuhr) return "ivory";
+    if (now < T.asr) return "alhambra";
+    if (now < T.maghrib) return "desert";
+    return "sahara";
+  }
+  const DEFAULTS = {
+    lat: null,
+    lon: null,
+    place: "",
+    method: "MoonsightingCommittee",
+    madhab: "Shafi",
+    palette: "midnight",
+    volume: 0.9,
+    fajrVolume: 0.6,
+    clock24: false,
+    nightDim: true,
+    fxSky: true,
+    fxRosette: true,
+    fxNames: true,
+    fxMihrab: false,
+    face: "classic",
+    faceRotate: "0",
+    pattern: "stars",
+    patStrength: 0.07,
+    mainName: "",
+    fajrName: "",
+    enabled: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true },
+    adjust: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 }
+  };
+  let S;
+  try {
+    S = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem("azan-settings") || "{}"));
+  } catch (e) {
+    S = Object.assign({}, DEFAULTS);
+  }
+  S.enabled = Object.assign({}, DEFAULTS.enabled, S.enabled || {});
+  S.adjust = Object.assign({}, DEFAULTS.adjust, S.adjust || {});
+  if (!THEMES[S.palette] && ["cycle", "auto", "custom"].indexOf(S.palette) < 0) S.palette = "midnight";
+  if (["classic", "digital", "board", "dial", "arabic"].indexOf(S.face) < 0) S.face = "classic";
+  if (!S.voice) S.voice = S.mainName ? "own" : "makkah";
+  if (!S.fajrVoice) S.fajrVoice = S.fajrName ? "own" : "same";
+  function save() {
+    try {
+      localStorage.setItem("azan-settings", JSON.stringify(S));
+    } catch (e) {
+    }
+  }
+  function idb() {
+    return new Promise((res, rej) => {
+      try {
+        const r = indexedDB.open("azan-display", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("audio");
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      } catch (e) {
+        rej(e);
+      }
+    });
+  }
+  async function idbGet(k) {
+    try {
+      const db = await idb();
+      return await new Promise((r) => {
+        const q = db.transaction("audio").objectStore("audio").get(k);
+        q.onsuccess = () => r(q.result || null);
+        q.onerror = () => r(null);
+      });
+    } catch (e) {
+      return null;
+    }
+  }
+  async function idbPut(k, v) {
+    try {
+      const db = await idb();
+      await new Promise((r, j) => {
+        const t = db.transaction("audio", "readwrite");
+        t.objectStore("audio").put(v, k);
+        t.oncomplete = r;
+        t.onerror = () => j(t.error);
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  async function idbDel(k) {
+    try {
+      const db = await idb();
+      await new Promise((r) => {
+        const t = db.transaction("audio", "readwrite");
+        t.objectStore("audio").delete(k);
+        t.oncomplete = r;
+        t.onerror = r;
+      });
+    } catch (e) {
+    }
+  }
+  const urls = { main: null, fajr: null };
+  function recToBlob(r) {
+    if (!r) return null;
+    if (r.buf) return new Blob([r.buf], { type: r.type || "audio/mpeg" });
+    if (typeof Blob !== "undefined" && r instanceof Blob) return r;
+    return null;
+  }
+  async function loadAudio() {
+    for (const k of ["main", "fajr"]) {
+      let b = null;
+      try { b = recToBlob(await idbGet(k)); } catch (e) { b = null; }
+      if (b) { if (urls[k]) URL.revokeObjectURL(urls[k]); urls[k] = URL.createObjectURL(b); }
+      else if (!memOnly[k]) { if (urls[k]) URL.revokeObjectURL(urls[k]); urls[k] = null; }
+    }
+    renderAudioNames();
+  }
+  const memOnly = { main: false, fajr: false };
+  let cache = {};
+  function timesFor(date) {
+    if (S.lat == null || S.lon == null || !window.adhan) return null;
+    const key = date.toDateString() + S.lat + S.lon + S.method + S.madhab + JSON.stringify(S.adjust);
+    if (cache[key]) return cache[key];
+    try {
+      const c = new adhan.Coordinates(+S.lat, +S.lon);
+      const p = adhan.CalculationMethod[S.method]();
+      p.madhab = S.madhab === "Hanafi" ? adhan.Madhab.Hanafi : adhan.Madhab.Shafi;
+      try {
+        p.highLatitudeRule = adhan.HighLatitudeRule.recommended(c);
+      } catch (e) {
+      }
+      for (const k in S.adjust) {
+        p.adjustments[k] = (p.adjustments[k] || 0) + (+S.adjust[k] || 0);
+      }
+      const pt2 = new adhan.PrayerTimes(c, date, p);
+      const out = {};
+      PRAYERS.forEach((x) => out[x.k] = pt2[x.k]);
+      cache[key] = out;
+      return out;
+    } catch (e) {
+      return null;
+    }
+  }
+  function invalidate() {
+    cache = {};
+  }
+  function fmt(d, withAmpm) {
+    let h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0");
+    if (S.clock24) return String(h).padStart(2, "0") + ":" + m;
+    const ap = h < 12 ? "am" : "pm";
+    h = h % 12 || 12;
+    return withAmpm ? h + ":" + m + " " + ap : h + ":" + m;
+  }
+  function dur(ms) {
+    const s = Math.max(0, Math.round(ms / 1e3)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    if (h > 0) return h + " hr " + m + " min";
+    if (m >= 10) return m + " min";
+    if (m > 0) return m + " min " + String(sec).padStart(2, "0") + " s";
+    return sec + " s";
+  }
+  function isFriday(d) {
+    return d.getDay() === 5;
+  }
+  function label(k, d) {
+    if (k === "dhuhr" && isFriday(d)) return { en: "Jumu'ah", ar: "\u0627\u0644\u062C\u0645\u0639\u0629" };
+    const p = PRAYERS.find((x) => x.k === k);
+    return { en: p.en, ar: p.ar };
+  }
+  const R = 860, CX = 500, CY = 900, TL = 122.31 * Math.PI / 180, TR = 57.69 * Math.PI / 180;
+  function pt(t) {
+    const th = TL - t * (TL - TR);
+    return [CX + R * Math.cos(th), CY - R * Math.sin(th)];
+  }
+  (function() {
+    const a = pt(0), b = pt(1);
+    const d = "M ".concat(a[0].toFixed(1), " ").concat(a[1].toFixed(1), " A ").concat(R, " ").concat(R, " 0 0 1 ").concat(b[0].toFixed(1), " ").concat(b[1].toFixed(1));
+    $("arcBase").setAttribute("d", d);
+    $("arcDone").setAttribute("d", d);
+  })();
+  let appliedTheme = "";
+  function applyTheme() {
+    const root = document.documentElement, props = ["--bg", "--bg2", "--ink", "--muted", "--accent", "--line", "--glow", "--grad", "--vig", "--aura", "--panel", "--panel2"];
+    let t = null, key = S.palette;
+    if (key === "cycle") key = cycleKey(new Date());
+    if (key === "custom") t = customTheme(); else if (THEMES[key]) t = THEMES[key];
+    const sig = key + JSON.stringify(t);
+    if (sig === appliedTheme) return;
+    appliedTheme = sig;
+    root.setAttribute("data-palette", key);
+    if (!t) { props.forEach((p) => root.style.removeProperty(p)); return; }
+    const light = isLight(t.bg);
+    root.style.setProperty("--bg", t.bg);
+    root.style.setProperty("--bg2", t.bg2);
+    root.style.setProperty("--ink", t.ink);
+    root.style.setProperty("--muted", t.muted);
+    root.style.setProperty("--accent", t.accent);
+    root.style.setProperty("--line", rgba(t.ink, light ? 0.15 : 0.13));
+    root.style.setProperty("--glow", rgba(t.accent, light ? 0.35 : 0.45));
+    root.style.setProperty("--grad", t.grad || "none");
+    root.style.setProperty("--vig", rgba(t.bg, 0.85));
+    root.style.setProperty("--aura", t.aura || "none");
+    root.style.setProperty("--panel", light ? "rgba(255,255,255,.42)" : "rgba(0,0,0,.16)");
+    root.style.setProperty("--panel2", light ? "linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.35))" : "linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.14))");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t.bg);
+  }
+  function renderTimesRow(T, now, state) {
+    const el = $("times");
+    el.innerHTML = "";
+    PRAYERS.forEach((p) => {
+      const L = label(p.k, now), d = document.createElement("div");
+      d.className = "cell" + (p.k === "sunrise" ? " sunrise" : "") + (state.current === p.k ? " current" : "") + (state.nextKey === p.k && state.nextIsToday ? " next-up" : "") + (!p.noAzan && !S.enabled[p.k] ? " off" : "");
+      d.innerHTML = '<div class="ar" lang="ar">'.concat(L.ar, '</div><div class="en">').concat(L.en, '</div><div class="tm">').concat(T ? fmt(T[p.k]) : "--:--", "</div>");
+      el.appendChild(d);
+    });
+  }
+  let lastRowKey = "";
+  function render() {
+    const now = /* @__PURE__ */ new Date();
+    if (S.palette === "cycle" || appliedTheme === "") applyTheme();
+    const h = now.getHours(), m = String(now.getMinutes()).padStart(2, "0");
+    $("clock").innerHTML = S.clock24 ? "".concat(String(h).padStart(2, "0"), ":").concat(m) : "".concat(h % 12 || 12, ":").concat(m, '<span class="ampm">').concat(h < 12 ? "am" : "pm", "</span>");
+    try {
+      $("hijri").textContent = new Intl.DateTimeFormat("en-GB-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(now).replace(/\s?AH$/, " AH");
+    } catch (e) {
+      $("hijri").textContent = "";
+    }
+    $("greg").textContent = now.toLocaleDateString(void 0, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    $("place").textContent = S.place || (S.lat != null ? "".concat(Math.abs(S.lat).toFixed(2), "\xB0").concat(S.lat >= 0 ? "N" : "S", "  ").concat(Math.abs(S.lon).toFixed(2), "\xB0").concat(S.lon >= 0 ? "E" : "W") : "");
+    const T = timesFor(now);
+    if (!T) {
+      $("nextName").textContent = "Set your location";
+      $("nextAr").textContent = "";
+      $("countdown").textContent = "Open settings to add your location";
+      renderTimesRow(null, now, {});
+      $("sun").setAttribute("cx", -50);
+      $("arcDone").setAttribute("stroke-dasharray", "0 1");
+      renderFace(now, null, null, {});
+      return;
+    }
+    const tomorrow = new Date(now);
+    tomorrow.setDate(now.getDate() + 1);
+    const T2 = timesFor(tomorrow);
+    let current = null;
+    for (const k of AZAN) {
+      if (T[k] <= now) current = k;
+    }
+    if (current === "fajr" && T.sunrise <= now) current = null;
+    let nextKey = null, nextTime = null, nextIsToday = true;
+    for (const k of AZAN) {
+      if (T[k] > now) {
+        nextKey = k;
+        nextTime = T[k];
+        break;
+      }
+    }
+    if (!nextKey) {
+      nextKey = "fajr";
+      nextTime = T2 ? T2.fajr : null;
+      nextIsToday = false;
+    }
+    const nextDay = nextIsToday ? now : tomorrow, L = label(nextKey, nextDay);
+    $("nextName").textContent = L.en;
+    $("nextAr").textContent = L.ar;
+    $("countdown").textContent = nextTime ? "in ".concat(dur(nextTime - now), ", at ").concat(fmt(nextTime, true)) : "";
+    const start = T.fajr.getTime(), end = T.isha.getTime(), span = end - start;
+    const tick = $("ticks");
+    const rowKey = now.toDateString() + JSON.stringify(Object.values(T).map((d) => +d)) + current + nextKey + S.clock24 + JSON.stringify(S.enabled);
+    if (rowKey !== lastRowKey) {
+      lastRowKey = rowKey;
+      tick.innerHTML = "";
+      PRAYERS.forEach((p) => {
+        const t = (T[p.k] - start) / span, [x, y] = pt(t);
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", x);
+        c.setAttribute("cy", y);
+        c.setAttribute("r", p.noAzan ? 4 : 6);
+        c.setAttribute("class", "tick" + (p.noAzan ? " small" : ""));
+        tick.appendChild(c);
+        const tx = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        tx.setAttribute("x", x);
+        tx.setAttribute("y", y + 30);
+        tx.setAttribute("class", "tlabel");
+        tx.textContent = label(p.k, now).en;
+        tick.appendChild(tx);
+      });
+      renderTimesRow(T, now, { current, nextKey, nextIsToday });
+    }
+    const tNow = (now - start) / span;
+    if (tNow >= 0 && tNow <= 1) {
+      const [x, y] = pt(tNow);
+      $("sun").setAttribute("cx", x);
+      $("sun").setAttribute("cy", y);
+      $("sun").style.display = "";
+      $("moon").style.display = "none";
+      $("arcDone").setAttribute("stroke-dasharray", "".concat(tNow, " 1"));
+    } else {
+      $("sun").style.display = "none";
+      $("moon").style.display = "";
+      $("arcDone").setAttribute("stroke-dasharray", tNow > 1 ? "1 0" : "0 1");
+    }
+    const fajrRef = now < T.fajr ? T.fajr : T2 ? T2.fajr : T.fajr;
+    const night = now >= /* @__PURE__ */ new Date(+T.isha + 36e5) || now < new Date(+T.fajr - 18e5);
+    document.body.classList.toggle("dim", S.nightDim && night && !playingNow);
+    decorate(now, T, tNow, current, nextTime);
+    renderFace(now, T, T2, { current: current, nextKey: nextKey, nextTime: nextTime, nextIsToday: nextIsToday });
+    checkAzan(now, T);
+  }
+  const NAMES = [["الرحمن", "Ar-Rahman", "The Most Gracious"], ["الرحيم", "Ar-Raheem", "The Most Merciful"], ["الملك", "Al-Malik", "The King"], ["القدوس", "Al-Quddus", "The Most Holy"], ["السلام", "As-Salam", "The Source of Peace"], ["المؤمن", "Al-Mu'min", "The Giver of Security"], ["المهيمن", "Al-Muhaymin", "The Guardian"], ["العزيز", "Al-Aziz", "The Almighty"], ["الجبار", "Al-Jabbar", "The Compeller"], ["المتكبر", "Al-Mutakabbir", "The Supreme"], ["الخالق", "Al-Khaliq", "The Creator"], ["البارئ", "Al-Bari", "The Originator"], ["المصور", "Al-Musawwir", "The Fashioner"], ["الغفار", "Al-Ghaffar", "The Ever-Forgiving"], ["القهار", "Al-Qahhar", "The Subduer"], ["الوهاب", "Al-Wahhab", "The Bestower"], ["الرزاق", "Ar-Razzaq", "The Provider"], ["الفتاح", "Al-Fattah", "The Opener"], ["العليم", "Al-Aleem", "The All-Knowing"], ["السميع", "As-Samee", "The All-Hearing"], ["البصير", "Al-Baseer", "The All-Seeing"], ["اللطيف", "Al-Lateef", "The Most Kind"], ["الخبير", "Al-Khabeer", "The All-Aware"], ["الحليم", "Al-Haleem", "The Forbearing"], ["العظيم", "Al-Azeem", "The Magnificent"], ["الغفور", "Al-Ghafoor", "The All-Forgiving"], ["الشكور", "Ash-Shakoor", "The Appreciative"], ["العلي", "Al-Aliyy", "The Most High"], ["الكبير", "Al-Kabeer", "The Most Great"], ["الحفيظ", "Al-Hafeez", "The Preserver"], ["الكريم", "Al-Kareem", "The Most Generous"], ["الرقيب", "Ar-Raqeeb", "The Watchful"], ["المجيب", "Al-Mujeeb", "The Responsive"], ["الواسع", "Al-Wasi", "The All-Encompassing"], ["الحكيم", "Al-Hakeem", "The All-Wise"], ["الودود", "Al-Wadood", "The Most Loving"], ["المجيد", "Al-Majeed", "The Most Glorious"], ["الحق", "Al-Haqq", "The Truth"], ["الوكيل", "Al-Wakeel", "The Trustee"], ["القوي", "Al-Qawiyy", "The All-Strong"], ["الحميد", "Al-Hameed", "The Praiseworthy"], ["الحي", "Al-Hayy", "The Ever-Living"], ["القيوم", "Al-Qayyoom", "The Self-Sustaining"], ["الأحد", "Al-Ahad", "The One"], ["الصمد", "As-Samad", "The Eternal Refuge"], ["القادر", "Al-Qadir", "The All-Capable"], ["الأول", "Al-Awwal", "The First"], ["الآخر", "Al-Akhir", "The Last"], ["الظاهر", "Az-Zahir", "The Manifest"], ["الباطن", "Al-Batin", "The Hidden"], ["البر", "Al-Barr", "The Source of Goodness"], ["التواب", "At-Tawwab", "The Accepter of Repentance"], ["العفو", "Al-Afuww", "The Pardoner"], ["الرؤوف", "Ar-Ra'oof", "The Most Compassionate"], ["الغني", "Al-Ghaniyy", "The Self-Sufficient"], ["النور", "An-Nur", "The Light"], ["الهادي", "Al-Hadi", "The Guide"], ["الباقي", "Al-Baqi", "The Everlasting"], ["الصبور", "As-Saboor", "The Most Patient"]];
+  let noaIndex = -1;
+  function showName(now) {
+    const idx = Math.floor(now.getTime() / 18e4) % NAMES.length;
+    if (idx === noaIndex) return;
+    const box = $("noa");
+    const n = NAMES[idx];
+    if (noaIndex === -1) { noaIndex = idx; $("noaAr").textContent = n[0]; $("noaEn").innerHTML = "<b>" + n[1] + "</b>, " + n[2]; box.classList.add("on"); return; }
+    noaIndex = idx;
+    box.classList.remove("on");
+    setTimeout(() => { $("noaAr").textContent = n[0]; $("noaEn").innerHTML = "<b>" + n[1] + "</b>, " + n[2]; box.classList.add("on"); }, 1700);
+  }
+  (function makeStars() {
+    const box = $("stars");
+    let seed = 7;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    for (let l = 0; l < 3; l++) {
+      const shadows = [];
+      for (let i = 0; i < 28; i++) shadows.push((rnd() * 100).toFixed(2) + "vw " + (rnd() * 62).toFixed(2) + "vh 0 " + (rnd() < 0.85 ? "0" : "0.6px") + " var(--ink)");
+      const d = document.createElement("div");
+      d.className = "star-layer";
+      d.style.boxShadow = shadows.join(",");
+      d.style.animationDelay = (-l * 2.3).toFixed(1) + "s";
+      d.style.animationDuration = (6 + l * 2) + "s";
+      box.appendChild(d);
+    }
+  })();
+  function skyColour(now, T) {
+    // colour of the light by time of day
+    const h = (a, b) => (now - a) / (b - a);
+    if (now < T.fajr || now >= T.isha) return ["#7C8FD6", 0.10];
+    if (now < T.sunrise) return ["#F0A0A8", 0.20 + 0.10 * h(T.fajr, T.sunrise)];
+    if (now < T.dhuhr) return ["#F6D58E", 0.26];
+    if (now < T.asr) return ["#FFF1C9", 0.24];
+    if (now < T.maghrib) { const t = h(T.asr, T.maghrib); return [t < 0.7 ? "#F7C276" : "#F49A5C", 0.24 + 0.08 * t]; }
+    return ["#C86A8A", 0.22 * (1 - h(T.maghrib, T.isha)) + 0.10];
+  }
+  let lastSky = 0, bgCacheKey = null, bgLightCache = false;
+  function oldIOS() {
+    const m = navigator.userAgent.match(/(?:iPad|iPhone|iPod).*? OS (\d+)_/);
+    return !!(m && +m[1] < 14);
+  }
+  function liteOn() { return S.lite === true || (S.lite !== false && oldIOS()); }
+  function decorate(now, T, tNow, current, nextTime) {
+    const b = document.body;
+    b.classList.toggle("lite", liteOn());
+    b.classList.toggle("fx-sky", !!S.fxSky);
+    b.classList.toggle("fx-rosette", !!S.fxRosette);
+    b.classList.toggle("fx-names", !!S.fxNames);
+    b.classList.toggle("fx-mihrab", !!S.fxMihrab);
+    if (b.getAttribute("data-pattern") !== S.pattern) b.setAttribute("data-pattern", S.pattern);
+    document.documentElement.style.setProperty("--pat", String((+S.patStrength || 0.07) * (S.fxRosette ? 0.6 : 1)));
+    if (S.fxNames) showName(now);
+    if (bgCacheKey !== appliedTheme) { bgCacheKey = appliedTheme; bgLightCache = isLight(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#000"); }
+    const bgLight = bgLightCache;
+    const night = now < T.fajr || now >= T.isha;
+    const dusk = now >= T.maghrib && now < T.isha;
+    b.classList.toggle("starry", !bgLight && (night || dusk));
+    if (S.fxSky && now - lastSky > 1e4) {
+      lastSky = +now;
+      const c = skyColour(now, T);
+      let x = 50, y = 40;
+      const sun = $("sun"), moon = $("moon");
+      const el = sun.style.display !== "none" ? sun : moon;
+      try { const r = el.getBoundingClientRect(); if (r.width) { x = (r.left + r.width / 2) / innerWidth * 100; y = (r.top + r.height / 2) / innerHeight * 100; } } catch (e) {}
+      const a = bgLight ? c[1] * 1.4 : c[1];
+      $("sky").style.background = "radial-gradient(circle at " + x.toFixed(1) + "% " + y.toFixed(1) + "%," + rgba(c[0], a.toFixed(3)) + " 0%," + rgba(c[0], (a * 0.35).toFixed(3)) + " 22vmax,transparent 55vmax)";
+    }
+    // progress from the previous prayer to the next one
+    let prev = null;
+    if (current) prev = T[current];
+    else if (now >= T.sunrise && now < T.dhuhr) prev = T.sunrise;
+    else if (now < T.fajr) { const y = new Date(now); y.setDate(now.getDate() - 1); const TY = timesFor(y); prev = TY ? TY.isha : null; }
+    if (prev && nextTime && nextTime > prev) $("progBar").style.width = Math.min(100, Math.max(0, 100 * (now - prev) / (nextTime - prev))).toFixed(2) + "%";
+  }
+  const player = $("player");
+  let playingNow = false, audioCtx = null, chimeTimer = null;
+  let fired = {};
+  try {
+    fired = JSON.parse(localStorage.getItem("azan-fired") || "{}");
+  } catch (e) {
+  }
+  function markFired(key) {
+    fired[key] = Date.now();
+    for (const k in fired) {
+      if (Date.now() - fired[k] > 864e5 * 2) delete fired[k];
+    }
+    try {
+      localStorage.setItem("azan-fired", JSON.stringify(fired));
+    } catch (e) {
+    }
+  }
+  function checkAzan(now, T) {
+    if (playingNow || !started) return;
+    for (const k of AZAN) {
+      if (!S.enabled[k]) continue;
+      const diff = now - T[k];
+      const key = now.toDateString() + "-" + k;
+      if (diff >= 0 && diff < 9e4 && !fired[key]) {
+        markFired(key);
+        playAzan(k, T[k]);
+        break;
+      }
+    }
+  }
+  function playAzan(k, time, overrideSrc) {
+    const now = /* @__PURE__ */ new Date(), L = label(k, now);
+    $("playAr").textContent = L.ar;
+    $("playName").textContent = L.en;
+    $("playTime").textContent = time ? fmt(time, true) : "";
+    $("playProgress").style.width = "0";
+    $("playing").classList.add("show");
+    playingNow = true;
+    document.body.classList.remove("dim");
+    const src = overrideSrc !== undefined ? overrideSrc : srcFor(k);
+    const vol = k === "fajr" ? S.fajrVolume : S.volume;
+    if (src) {
+      player.src = src;
+      player.muted = false;
+      player.volume = Math.max(0, Math.min(1, vol));
+      player.currentTime = 0;
+      const pr = player.play();
+      if (pr && pr.catch) pr.catch(() => {
+        playChime(vol);
+      });
+    } else {
+      playChime(vol);
+    }
+  }
+  function endAzan() {
+    playingNow = false;
+    player.pause();
+    try {
+      player.currentTime = 0;
+    } catch (e) {
+    }
+    if (chimeTimer) {
+      clearTimeout(chimeTimer);
+      chimeTimer = null;
+    }
+    $("playing").classList.remove("show");
+    render();
+  }
+  player.addEventListener("ended", () => { endAzan(); if (S.faceRotate === "prayer") stepFace(1, true); });
+  player.addEventListener("error", () => { if (playingNow && !chimeTimer && player.src && player.src.indexOf("data:") !== 0) playChime(S.volume); });
+  player.addEventListener("timeupdate", () => {
+    if (player.duration) $("playProgress").style.width = 100 * player.currentTime / player.duration + "%";
+  });
+  function playChime(vol) {
+    if (chimeTimer) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const ctx = audioCtx, t0 = ctx.currentTime + 0.05, notes = [523.25, 659.25, 783.99, 1046.5];
+      let t = t0;
+      for (let r = 0; r < 3; r++) {
+        notes.forEach((f, i) => {
+          bell(ctx, f, t + i * 0.55, vol);
+        });
+        t += 4;
+      }
+      const total = (t - t0) * 1e3 + 2500;
+      let el = 0;
+      const step = () => {
+        el += 500;
+        $("playProgress").style.width = Math.min(100, 100 * el / total) + "%";
+        if (playingNow && el < total) setTimeout(step, 500);
+      };
+      step();
+      chimeTimer = setTimeout(endAzan, total);
+    } catch (e) {
+      chimeTimer = setTimeout(endAzan, 3e3);
+    }
+  }
+  function bell(ctx, f, t, vol) {
+    [1, 2.01, 3.02].forEach((mult, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = f * mult;
+      const peak = 0.22 / (i + 1) * vol;
+      g.gain.setValueAtTime(1e-4, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(1e-4, t + 3.2 / (i + 1));
+      o.connect(g).connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 3.5);
+    });
+  }
+  let started = false, wakeLock = null;
+  const SILENT = "data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+  function keepAwake() {
+    try {
+      if ("wakeLock" in navigator) {
+        navigator.wakeLock.request("screen").then((w) => {
+          wakeLock = w;
+        }, () => {
+        });
+      }
+    } catch (e) {
+    }
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && started) keepAwake();
+  });
+  let unlocking = false;
+  function startApp() {
+    if (started) return;
+    started = true;
+    $("start").classList.remove("show");
+    keepAwake();
+    const T = timesFor(/* @__PURE__ */ new Date());
+    if (T) {
+      const now = /* @__PURE__ */ new Date();
+      AZAN.forEach((k) => {
+        if (now - T[k] >= 9e4) markFired(now.toDateString() + "-" + k);
+      });
+    }
+    if (S.lat == null) {
+      openSettings();
+      getLocation();
+    }
+    render();
+    unlockAudio();
+    checkMissed();
+  }
+  function heartbeat() { try { localStorage.setItem("azan-heartbeat", String(Date.now())); } catch (e) {} }
+  function checkMissed() {
+    let last = 0;
+    try { last = +localStorage.getItem("azan-heartbeat") || 0; } catch (e) {}
+    const now = new Date();
+    heartbeat();
+    if (!last || now - last < 3 * 60e3 || now - last > 36 * 3600e3) return;
+    const missed = [];
+    for (let back = 1; back >= 0; back--) {
+      const d = new Date(now); d.setDate(now.getDate() - back);
+      const T = timesFor(d); if (!T) continue;
+      AZAN.forEach((k) => { if (S.enabled[k] && T[k] > last && T[k] <= now) missed.push(label(k, d).en); });
+    }
+    const from = new Date(last);
+    const msg = "The display was closed from " + fmt(from, true) + " until " + fmt(now, true) + (missed.length ? ", so the " + (missed.length > 1 ? missed.slice(0, -1).join(", ") + " and " + missed[missed.length - 1] + " Azans were" : missed[0] + " Azan was") + " missed." : ".");
+    const n = $("note"); n.textContent = msg; n.classList.add("warn");
+    setTimeout(() => { if (n.textContent === msg) { n.textContent = ""; n.classList.remove("warn"); } }, 6 * 3600e3);
+  }
+  function unlockAudio() {
+    if (unlocking) return;
+    unlocking = true;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const r = audioCtx.resume();
+      if (r && r.catch) r.catch(() => {
+      });
+      const b = audioCtx.createBuffer(1, 1, 22050), src = audioCtx.createBufferSource();
+      src.buffer = b;
+      src.connect(audioCtx.destination);
+      src.start(0);
+    } catch (e) {
+    }
+    try {
+      player.muted = true;
+      player.src = srcFor("dhuhr") || SILENT;
+      const pr = player.play();
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        // never interrupt a real Azan that has started in the meantime
+        if (!playingNow) {
+          try {
+            player.pause();
+          } catch (e) {
+          }
+        }
+        player.muted = false;
+        unlocking = false;
+      };
+      if (pr && pr.then) {
+        pr.then(done, done);
+        setTimeout(done, 1500);
+      } else done();
+    } catch (e) {
+      player.muted = false;
+      unlocking = false;
+    }
+  }
+  $("startBtn").addEventListener("click", startApp);
+  $("start").addEventListener("click", startApp);
+  function openSettings() {
+    $("sheet").classList.add("open");
+    syncForm();
+  }
+  function closeSettings() {
+    $("sheet").classList.remove("open");
+  }
+  $("openSettings").addEventListener("click", openSettings);
+  $("closeSettings").addEventListener("click", closeSettings);
+  function syncForm() {
+    var _a, _b;
+    $("lat").value = (_a = S.lat) != null ? _a : "";
+    $("lon").value = (_b = S.lon) != null ? _b : "";
+    $("placeName").value = S.place || "";
+    $("method").value = S.method;
+    $("madhab").value = S.madhab;
+    $("vol").value = S.volume;
+    $("fajrVol").value = S.fajrVolume;
+    $("clock24").checked = !!S.clock24;
+    $("nightDim").checked = !!S.nightDim;
+    $("lite").checked = liteOn();
+    $("fxSky").checked = S.fxSky !== false;
+    $("fxRosette").checked = S.fxRosette !== false;
+    $("fxNames").checked = S.fxNames !== false;
+    $("fxMihrab").checked = !!S.fxMihrab;
+    $("pattern").value = S.pattern || "stars";
+    $("patStrength").value = S.patStrength || 0.07;
+    $("faceRotate").value = String(S.faceRotate || "0");
+    $("voice").value = S.voice;
+    $("fajrVoice").value = S.fajrVoice;
+    document.querySelectorAll(".face-opt").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === S.face)));
+    document.querySelectorAll(".swatch").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === S.palette)));
+    const ct = customTheme();
+    $("customBg").value = ct.bg;
+    $("customAccent").value = ct.accent;
+    AZAN.forEach((k) => {
+      const c = $("en-" + k);
+      if (c) c.checked = !!S.enabled[k];
+    });
+    PRAYERS.forEach((p) => {
+      const i = $("adj-" + p.k);
+      if (i) i.value = S.adjust[p.k] || 0;
+    });
+  }
+  function changed() {
+    save();
+    invalidate();
+    lastRowKey = "";
+    render();
+  }
+  function addSwatch(container, k, name, chip, accent) {
+    const b = document.createElement("button");
+    b.className = "swatch";
+    b.dataset.k = k;
+    b.type = "button";
+    b.innerHTML = '<span class="chip" style="background:' + chip + '">' + (accent ? '<i style="background:' + accent + '"></i>' : "") + "</span>" + name;
+    b.addEventListener("click", () => {
+      S.palette = k;
+      appliedTheme = "";
+      applyTheme();
+      $("customRow").style.display = k === "custom" ? "" : "none";
+      syncForm();
+      changed();
+    });
+    container.appendChild(b);
+    return b;
+  }
+  function buildSwatches() {
+    const box = $("swatches");
+    box.innerHTML = "";
+    [["dark", "Dark"], ["light", "Light"], ["special", "Special"]].forEach((grp) => {
+      const h = document.createElement("div");
+      h.className = "swatch-group";
+      h.textContent = grp[1];
+      box.appendChild(h);
+      const grid = document.createElement("div");
+      grid.className = "swatch-grid";
+      box.appendChild(grid);
+      if (grp[0] === "special") {
+        SPECIAL.forEach((p) => {
+          if (p.k === "custom") { const c = customTheme(); addSwatch(grid, p.k, p.n, "linear-gradient(135deg," + c.bg + " 55%," + c.accent + " 55%)", null); }
+          else addSwatch(grid, p.k, p.n, p.chip, p.a);
+        });
+      } else {
+        Object.keys(THEMES).forEach((k) => { const t = THEMES[k]; if (t.g === grp[0]) addSwatch(grid, k, t.n, (t.grad ? t.grad + "," : "") + t.bg, t.accent); });
+      }
+    });
+    $("customRow").style.display = S.palette === "custom" ? "" : "none";
+  }
+  buildSwatches();
+  function onCustom() {
+    S.custom = { bg: $("customBg").value, accent: $("customAccent").value };
+    appliedTheme = "";
+    applyTheme();
+    save();
+    const sw = document.querySelector('.swatch[data-k="custom"] .chip');
+    if (sw) sw.style.background = "linear-gradient(135deg," + S.custom.bg + " 55%," + S.custom.accent + " 55%)";
+  }
+  $("customBg").addEventListener("input", onCustom);
+  $("customAccent").addEventListener("input", onCustom);
+  AZAN.forEach((k) => {
+    const p = PRAYERS.find((x) => x.k === k), l = document.createElement("label");
+    l.innerHTML = '<input type="checkbox" id="en-'.concat(k, '"> ').concat(p.en);
+    $("toggles").appendChild(l);
+    l.querySelector("input").addEventListener("change", (e) => {
+      S.enabled[k] = e.target.checked;
+      changed();
+    });
+  });
+  PRAYERS.forEach((p) => {
+    const f = document.createElement("div");
+    f.className = "field";
+    f.innerHTML = "<span>".concat(p.en, '</span><input type="number" step="1" id="adj-').concat(p.k, '">');
+    $("adjust").appendChild(f);
+    f.querySelector("input").addEventListener("change", (e) => {
+      S.adjust[p.k] = parseInt(e.target.value, 10) || 0;
+      changed();
+    });
+  });
+  function setCoords() {
+    const la = parseFloat($("lat").value), lo = parseFloat($("lon").value);
+    if (!isNaN(la) && !isNaN(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180) {
+      S.lat = la;
+      S.lon = lo;
+      $("geoStatus").textContent = "Location saved.";
+      changed();
+    }
+  }
+  $("lat").addEventListener("change", setCoords);
+  $("lon").addEventListener("change", setCoords);
+  $("placeName").addEventListener("input", (e) => {
+    S.place = e.target.value.trim();
+    save();
+    render();
+  });
+  $("method").addEventListener("change", (e) => {
+    S.method = e.target.value;
+    changed();
+  });
+  $("madhab").addEventListener("change", (e) => {
+    S.madhab = e.target.value;
+    changed();
+  });
+  $("vol").addEventListener("input", (e) => {
+    S.volume = +e.target.value;
+    save();
+  });
+  $("fajrVol").addEventListener("input", (e) => {
+    S.fajrVolume = +e.target.value;
+    save();
+  });
+  $("clock24").addEventListener("change", (e) => {
+    S.clock24 = e.target.checked;
+    changed();
+  });
+  $("lite").addEventListener("change", (e) => { S.lite = e.target.checked; changed(); });
+  ["fxSky", "fxRosette", "fxNames"].forEach((id) => $(id).addEventListener("change", (e) => { S[id] = e.target.checked; lastSky = 0; changed(); }));
+  $("nightDim").addEventListener("change", (e) => {
+    S.nightDim = e.target.checked;
+    changed();
+  });
+  function getLocation() {
+    if (!navigator.geolocation) {
+      $("geoStatus").textContent = "This browser can't share its location. Enter latitude and longitude instead.";
+      return;
+    }
+    $("geoStatus").textContent = "Finding this device's location\u2026";
+    navigator.geolocation.getCurrentPosition((pos) => {
+      S.lat = +pos.coords.latitude.toFixed(4);
+      S.lon = +pos.coords.longitude.toFixed(4);
+      $("geoStatus").textContent = "Location saved. Prayer times are now set for this place.";
+      syncForm();
+      changed();
+      const T = timesFor(/* @__PURE__ */ new Date());
+      if (T) {
+        const now = /* @__PURE__ */ new Date();
+        AZAN.forEach((k) => {
+          if (now - T[k] >= 9e4) markFired(now.toDateString() + "-" + k);
+        });
+      }
+    }, (err) => {
+      $("geoStatus").textContent = "Location wasn't shared. Choose your city above, or enter latitude and longitude.";
+    }, { timeout: 2e4, maximumAge: 36e5 });
+  }
+  $("geoBtn").addEventListener("click", getLocation);
+  $("city").addEventListener("change", (e) => {
+    if (!e.target.value) return;
+    const [la, lo] = e.target.value.split(",").map(Number);
+    S.lat = la;
+    S.lon = lo;
+    S.place = e.target.options[e.target.selectedIndex].text;
+    $("geoStatus").textContent = "Location saved: " + S.place + ".";
+    syncForm();
+    changed();
+    const T = timesFor(/* @__PURE__ */ new Date());
+    if (T) {
+      const now = /* @__PURE__ */ new Date();
+      AZAN.forEach((k) => {
+        if (now - T[k] >= 9e4) markFired(now.toDateString() + "-" + k);
+      });
+    }
+  });
+  function renderAudioNames() {
+    const m = $("mainName"), f = $("fajrName");
+    m.className = "hint" + (urls.main ? " saved" : "");
+    f.className = "hint" + (urls.fajr ? " saved" : "");
+    m.textContent = urls.main ? (memOnly.main ? "Loaded: " + (S.mainName || "Azan audio") + ". It couldn't be saved permanently, so choose it again if the app is closed." : "Saved: " + (S.mainName || "Azan audio")) : "No file chosen yet. A soft chime plays until you add one.";
+    f.textContent = urls.fajr ? (memOnly.fajr ? "Loaded: " + (S.fajrName || "Fajr Azan audio") + " (this session only)." : "Saved: " + (S.fajrName || "Fajr Azan audio")) : "Uses the main Azan if left empty.";
+  }
+  function readBytes(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = () => rej(r.error);
+      r.readAsArrayBuffer(file);
+    });
+  }
+  async function storeFile(input, key, nameKey) {
+    const f = input.files && input.files[0];
+    const msg = $(key === "main" ? "mainName" : "fajrName");
+    if (!f) return;
+    const looksAudio = /^audio\//.test(f.type || "") || /\.(mp3|m4a|aac|wav|ogg|caf)$/i.test(f.name || "");
+    if (!looksAudio) { msg.className = "hint"; msg.textContent = "That file doesn't look like audio. Please choose an MP3 or M4A file."; input.value = ""; return; }
+    msg.className = "hint"; msg.textContent = "Saving " + f.name + "\u2026";
+    let buf = null;
+    try { buf = await readBytes(f); } catch (e) { buf = null; }
+    const type = f.type || "audio/mpeg";
+    const blob = buf ? new Blob([buf], { type: type }) : f;
+    if (urls[key]) URL.revokeObjectURL(urls[key]);
+    urls[key] = URL.createObjectURL(blob);
+    S[nameKey] = f.name;
+    save();
+    const ok = buf ? await idbPut(key, { buf: buf, type: type, name: f.name }) : false;
+    memOnly[key] = !ok;
+    if (key === "main") S.voice = "own"; else S.fajrVoice = "own";
+    save();
+    syncForm();
+    renderAudioNames();
+    input.value = "";
+  }
+  $("fileMain").addEventListener("change", (e) => storeFile(e.target, "main", "mainName"));
+  $("fileFajr").addEventListener("change", (e) => storeFile(e.target, "fajr", "fajrName"));
+  $("clearAudio").addEventListener("click", async () => {
+    await idbDel("main");
+    await idbDel("fajr");
+    ["main", "fajr"].forEach((k) => { memOnly[k] = false; if (urls[k]) URL.revokeObjectURL(urls[k]); urls[k] = null; });
+    S.mainName = "";
+    S.fajrName = "";
+    save();
+    await loadAudio();
+  });
+  $("testBtn").addEventListener("click", () => {
+    closeSettings();
+    const now = /* @__PURE__ */ new Date(), T = timesFor(now);
+    let k = "dhuhr";
+    if (T) {
+      for (const x of AZAN) {
+        if (T[x] <= now) k = x;
+      }
+    }
+    playAzan(k, T ? T[k] : null);
+  });
+  // ===== Azan voices =====
+  const VOICES = [
+    { k: "makkah", n: "Makkah, Masjid al-Haram", f: "azans/makkah.mp3" },
+    { k: "al-aqsa", n: "Al-Aqsa, Jerusalem", f: "azans/al-aqsa.mp3" },
+    { k: "mishary-alafasy", n: "Mishary Rashid Alafasy", f: "azans/mishary-alafasy.mp3" },
+    { k: "mehdi-yarrahi", n: "Mehdi Yarrahi", f: "azans/mehdi-yarrahi.mp3" },
+    { k: "most-beautiful", n: "Most Beautiful Azan", f: "azans/most-beautiful.mp3" },
+    { k: "kalam-allah", n: "Kalam Allah recitation", f: "azans/kalam-allah.mp3" },
+    { k: "own", n: "Your own file" },
+    { k: "chime", n: "Soft chime only" }
+  ];
+  function voiceFile(v, fajr) {
+    if (v === "chime") return null;
+    if (v === "own") return fajr ? (urls.fajr || urls.main) : urls.main;
+    const x = VOICES.find((y) => y.k === v);
+    return x && x.f ? x.f : null;
+  }
+  function srcFor(k) {
+    if (k === "fajr" && S.fajrVoice && S.fajrVoice !== "same") return voiceFile(S.fajrVoice, true);
+    return voiceFile(S.voice, k === "fajr");
+  }
+  (function buildVoices() {
+    const m = $("voice"), f = $("fajrVoice");
+    f.innerHTML = '<option value="same">Same as the main voice</option>';
+    VOICES.forEach((v) => {
+      m.insertAdjacentHTML("beforeend", '<option value="' + v.k + '">' + v.n + "</option>");
+      f.insertAdjacentHTML("beforeend", '<option value="' + v.k + '">' + v.n + "</option>");
+    });
+    m.addEventListener("change", (e) => { S.voice = e.target.value; save(); });
+    f.addEventListener("change", (e) => { S.fajrVoice = e.target.value; save(); });
+    $("previewBtn").addEventListener("click", () => { closeSettings(); playAzan("dhuhr", null, voiceFile(S.voice, false)); });
+  })();
+
+  // ===== Display faces =====
+  const FACES = [
+    { k: "classic", n: "Classic arc", icon: '<path d="M8 34Q50 4 92 34"/><circle cx="50" cy="13" r="3"/><path d="M30 26h40"/>' },
+    { k: "digital", n: "Digital LED", icon: '<rect x="14" y="8" width="72" height="26" rx="5"/><path d="M24 14v6M24 22v6M34 14h6M40 14v14M34 28h6M48 17v1M48 24v1M56 14h6v14h-6M70 14v14"/>' },
+    { k: "board", n: "Mosque board", icon: '<rect x="44" y="5" width="46" height="32" rx="4"/><path d="M50 13h34M50 21h34M50 29h34"/><path d="M10 18h26M14 26h18"/>' },
+    { k: "dial", n: "Day circle", icon: '<circle cx="50" cy="21" r="16"/><path d="M50 21L60 12"/><circle cx="60" cy="12" r="2.5"/><circle cx="50" cy="21" r="9" stroke-dasharray="2 2"/>' },
+    { k: "arabic", n: "Arabic", icon: '<path d="M30 30c6 0 8-6 8-12M44 12v18h8M60 14c4 4 4 12-2 16M70 10v20"/>' }
+  ];
+  function faceName(k) { const f = FACES.find((x) => x.k === k); return f ? f.n : k; }
+  let lastFaceChange = Date.now(), faceState = {}, toastTimer = null;
+  (function buildFaceGrid() {
+    const g = $("faceGrid");
+    FACES.forEach((f) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "face-opt"; b.dataset.k = f.k;
+      b.innerHTML = '<svg viewBox="0 0 100 42">' + f.icon + "</svg>" + f.n;
+      b.addEventListener("click", () => setFace(f.k, false));
+      g.appendChild(b);
+    });
+    $("faceRotate").addEventListener("change", (e) => { S.faceRotate = e.target.value; lastFaceChange = Date.now(); save(); });
+    $("pattern").addEventListener("change", (e) => { S.pattern = e.target.value; save(); render(); });
+    $("patStrength").addEventListener("input", (e) => { S.patStrength = +e.target.value; save(); render(); });
+    $("fxMihrab").addEventListener("change", (e) => { S.fxMihrab = e.target.checked; save(); render(); });
+    $("nextFace").addEventListener("click", () => stepFace(1, true));
+    document.addEventListener("keydown", (e) => {
+      if ($("sheet").classList.contains("open") || !started) return;
+      if (e.key === "ArrowRight") stepFace(1, true);
+      if (e.key === "ArrowLeft") stepFace(-1, true);
+    });
+    let sx = null, sy = 0;
+    const app = document.querySelector(".app");
+    app.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+    app.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) stepFace(dx < 0 ? 1 : -1, true);
+    }, { passive: true });
+  })();
+  function showToast(msg) {
+    const t = $("faceToast");
+    t.textContent = msg; t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+  function stepFace(dir, toast) {
+    const i = FACES.findIndex((f) => f.k === S.face);
+    setFace(FACES[(i + dir + FACES.length) % FACES.length].k, toast);
+  }
+  function setFace(k, toast) {
+    S.face = k;
+    save();
+    lastFaceChange = Date.now();
+    faceState = {};
+    applyFace();
+    document.querySelectorAll(".face-opt").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+    if (toast) showToast(faceName(k));
+    lastRowKey = "";
+    render();
+  }
+  function applyFace() {
+    document.body.setAttribute("data-face", S.face);
+    const el = S.face === "classic" ? document.querySelector(".centre") : $("face" + S.face.charAt(0).toUpperCase() + S.face.slice(1));
+    if (el) { el.classList.remove("face-in"); void el.offsetWidth; el.classList.add("face-in"); }
+  }
+
+  // Seven-segment digits drawn as SVG
+  function hseg(x1, x2, y) { return [[x1, y], [x1 + 5, y - 5], [x2 - 5, y - 5], [x2, y], [x2 - 5, y + 5], [x1 + 5, y + 5]].map((p) => p.join(",")).join(" "); }
+  function vseg(x, y1, y2) { return [[x, y1], [x + 5, y1 + 5], [x + 5, y2 - 5], [x, y2], [x - 5, y2 - 5], [x - 5, y1 + 5]].map((p) => p.join(",")).join(" "); }
+  const SEG = { a: hseg(8, 52, 6), g: hseg(8, 52, 50), d: hseg(8, 52, 94), f: vseg(6, 8, 48), b: vseg(54, 8, 48), e: vseg(6, 52, 92), c: vseg(54, 52, 92) };
+  const DIG = { "0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg", "-": "g", " ": "" };
+  function segSVG(str) {
+    let x = 0, out = "";
+    for (const ch of str) {
+      if (ch === ":") {
+        out += '<circle class="on col" cx="' + (x + 9) + '" cy="30" r="6"/><circle class="on col" cx="' + (x + 4) + '" cy="70" r="6"/>';
+        x += 22;
+      } else {
+        const lit = DIG[ch] || "";
+        out += '<g transform="translate(' + x + ',0) skewX(-7)">';
+        for (const sg of "abcdefg") out += '<polygon class="' + (lit.indexOf(sg) >= 0 ? "on" : "off") + '" points="' + SEG[sg] + '"/>';
+        out += "</g>";
+        x += 72;
+      }
+    }
+    const w = x + 4;
+    return '<svg viewBox="-14 -2 ' + w + ' 104" style="width:' + (w / 104).toFixed(3) + 'em">' + out + "</svg>";
+  }
+  function setSeg(id, str) {
+    const el = $(id);
+    if (!el || el.dataset.v === str) return;
+    el.dataset.v = str;
+    el.innerHTML = segSVG(str);
+  }
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function segTime(d) {
+    let h = d.getHours();
+    if (!S.clock24) h = h % 12 || 12;
+    const hs = S.clock24 ? pad2(h) : String(h).padStart(2, " ");
+    return hs + ":" + pad2(d.getMinutes());
+  }
+  function segCount(ms) {
+    const s = Math.max(0, Math.round(ms / 1e3)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return h > 0 ? "-" + h + ":" + pad2(m) + ":" + pad2(x) : "-" + pad2(m) + ":" + pad2(x);
+  }
+  const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+  function arNum(v) { return String(v).replace(/[0-9]/g, (d) => AR_DIGITS[+d]); }
+  function arTime(d) {
+    let h = d.getHours();
+    const m = pad2(d.getMinutes());
+    if (S.clock24) return { t: arNum(pad2(h) + ":" + m), p: "" };
+    const p = h < 12 ? "ص" : "م";
+    return { t: arNum((h % 12 || 12) + ":" + m), p: p };
+  }
+  function arUnit(n, one, two, few) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return arNum(n) + " " + few;
+    return arNum(n) + " " + one;
+  }
+  function arDur(ms) {
+    const s = Math.max(0, Math.round(ms / 1e3)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    if (h === 0 && m === 0) return "بعد لحظات";
+    const parts = [];
+    if (h) parts.push(arUnit(h, "ساعة", "ساعتان", "ساعات"));
+    if (m) parts.push(arUnit(m, "دقيقة", "دقيقتان", "دقائق"));
+    return "بعد " + parts.join(" و ");
+  }
+  function lastThird(T, T2) {
+    if (!T || !T2) return null;
+    return new Date(+T.maghrib + (T2.fajr - T.maghrib) * 2 / 3);
+  }
+  function midNight(T, T2) {
+    if (!T || !T2) return null;
+    return new Date(+T.maghrib + (T2.fajr - T.maghrib) / 2);
+  }
+
+  function renderFace(now, T, T2, st) {
+    // automatic face change
+    const rot = +S.faceRotate;
+    if (rot > 0 && started && !playingNow && Date.now() - lastFaceChange > rot * 60e3) { stepFace(1, false); return; }
+    if (S.face === "classic") return;
+    if (S.face === "digital") faceDigital(now, T, st);
+    else if (S.face === "board") faceBoard(now, T, T2, st);
+    else if (S.face === "dial") faceDial(now, T, T2, st);
+    else if (S.face === "arabic") faceArabic(now, T, st);
+  }
+
+  function faceDigital(now, T, st) {
+    const box = $("faceDigital");
+    if (!faceState.digital) {
+      faceState.digital = true;
+      box.innerHTML = '<div class="dg-panel"><div class="dg-main"><div class="seg glow dg-clock" id="dgClock"></div><div class="dg-side"><div class="dg-ampm" id="dgAmpm"></div><div class="seg dg-sec" id="dgSec"></div></div></div>' +
+        '<div class="dg-meta"><div class="dg-next"><div class="lbl"><div class="en" id="dgNextEn"></div><div class="ar" id="dgNextAr" lang="ar"></div></div><div class="seg glow dg-count" id="dgCount"></div></div></div></div>' +
+        '<div class="dg-row" id="dgRow">' + PRAYERS.map((p) => '<div class="dg-cell ' + (p.noAzan ? "sunrise" : "") + '" id="dgc-' + p.k + '"><div class="n" id="dgn-' + p.k + '"></div><div class="t seg" id="dgt-' + p.k + '"></div></div>').join("") + "</div>";
+    }
+    setSeg("dgClock", segTime(now));
+    $("dgClock").classList.toggle("blink-off", now.getSeconds() % 2 === 1);
+    setSeg("dgSec", pad2(now.getSeconds()));
+    $("dgAmpm").textContent = S.clock24 ? "" : (now.getHours() < 12 ? "AM" : "PM");
+    if (!T) { $("dgNextEn").textContent = "Set your location"; $("dgNextAr").textContent = ""; setSeg("dgCount", "--:--"); return; }
+    const L = label(st.nextKey, st.nextIsToday ? now : new Date(+now + 864e5));
+    $("dgNextEn").textContent = L.en;
+    $("dgNextAr").textContent = L.ar;
+    setSeg("dgCount", st.nextTime ? segCount(st.nextTime - now) : "--:--");
+    PRAYERS.forEach((p) => {
+      const c = $("dgc-" + p.k);
+      c.classList.toggle("next", st.nextIsToday && st.nextKey === p.k);
+      $("dgn-" + p.k).textContent = label(p.k, now).en;
+      setSeg("dgt-" + p.k, segTime(T[p.k]));
+    });
+  }
+
+  function faceBoard(now, T, T2, st) {
+    const box = $("faceBoard");
+    if (!faceState.board) {
+      faceState.board = true;
+      box.innerHTML = '<div class="bd-left"><div class="bd-clock" id="bdClock"></div><div class="bd-hijri" id="bdHijri"></div><div class="bd-next" id="bdNext"></div><div class="bd-sunnah" id="bdSunnah"></div></div>' +
+        '<div class="bd-right"><i class="bd-orn tl"></i><i class="bd-orn tr"></i><i class="bd-orn bl"></i><i class="bd-orn br"></i><div class="bd-head"><span>Prayer</span><span>الصلاة</span><span>Begins</span></div><div id="bdRows"></div></div>';
+    }
+    const h = now.getHours(), m = pad2(now.getMinutes());
+    $("bdClock").innerHTML = S.clock24 ? pad2(h) + ":" + m : (h % 12 || 12) + ":" + m + "<small>" + (h < 12 ? "am" : "pm") + "</small>";
+    $("bdHijri").textContent = $("hijri").textContent;
+    if (!T) { $("bdNext").textContent = "Open settings to add your location"; $("bdRows").innerHTML = ""; $("bdSunnah").textContent = ""; return; }
+    const L = label(st.nextKey, st.nextIsToday ? now : new Date(+now + 864e5));
+    $("bdNext").innerHTML = "<b>" + L.en + "</b> in " + (st.nextTime ? dur(st.nextTime - now) : "");
+    const key = now.toDateString() + st.nextKey + st.nextIsToday + S.clock24 + JSON.stringify(S.enabled) + JSON.stringify(Object.values(T).map((d) => +d));
+    if (faceState.boardKey !== key) {
+      faceState.boardKey = key;
+      $("bdRows").innerHTML = PRAYERS.map((p) => {
+        const Lp = label(p.k, now), isNext = st.nextIsToday && st.nextKey === p.k, past = T[p.k] <= now && !isNext && st.current !== p.k;
+        return '<div class="bd-row' + (p.noAzan ? " sunrise" : "") + (isNext ? " next" : "") + (past ? " past" : "") + '"><div class="en">' + Lp.en + '</div><div class="ar" lang="ar">' + Lp.ar + '</div><div class="tm">' + fmt(T[p.k], !S.clock24) + "</div></div>";
+      }).join("");
+      const mid = midNight(T, T2), third = lastThird(T, T2);
+      $("bdSunnah").innerHTML = (mid ? "Middle of the night <span>" + fmt(mid, true) + "</span><br>" : "") + (third ? "Last third of the night <span>" + fmt(third, true) + "</span>" : "");
+    }
+  }
+
+  function dialPt(f, r) { const a = f * 2 * Math.PI; return [-r * Math.sin(a), r * Math.cos(a)]; }
+  function dayFrac(d) { return (d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds()) / 86400; }
+  function dialArc(f1, f2, r) {
+    if (f2 < f1) f2 += 1;
+    const a = dialPt(f1, r), b = dialPt(f2, r), large = f2 - f1 > 0.5 ? 1 : 0;
+    return "M" + a[0].toFixed(2) + " " + a[1].toFixed(2) + "A" + r + " " + r + " 0 " + large + " 1 " + b[0].toFixed(2) + " " + b[1].toFixed(2);
+  }
+  function faceDial(now, T, T2, st) {
+    const box = $("faceDial");
+    const mk = now.getHours() * 60 + now.getMinutes();
+    const key = mk + "|" + (T ? JSON.stringify(Object.values(T).map((d) => +d)) : "") + st.nextKey + S.clock24 + appliedTheme;
+    if (faceState.dialKey !== key) {
+      faceState.dialKey = key;
+      const R = 150;
+      let o = '<svg class="dial" viewBox="-215 -215 430 430">';
+      o += '<circle class="ring" r="' + (R + 14) + '"/><circle class="ring" r="' + (R - 14) + '"/>';
+      if (T) {
+        o += '<path class="band b-night" d="' + dialArc(dayFrac(T.isha), dayFrac(T.fajr), R) + '"/>';
+        o += '<path class="band b-twi" d="' + dialArc(dayFrac(T.fajr), dayFrac(T.sunrise), R) + '"/>';
+        o += '<path class="band b-day" d="' + dialArc(dayFrac(T.sunrise), dayFrac(T.maghrib), R) + '"/>';
+        o += '<path class="band b-twi" d="' + dialArc(dayFrac(T.maghrib), dayFrac(T.isha), R) + '"/>';
+      } else o += '<circle class="band b-night" r="' + R + '"/>';
+      for (let hr = 0; hr < 24; hr++) {
+        const a = dialPt(hr / 24, R - 18), b = dialPt(hr / 24, R - (hr % 3 ? 22 : 27));
+        o += '<line class="htick" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"/>';
+        if (hr % 3 === 0) {
+          const c = dialPt(hr / 24, R - 44);
+          o += '<text class="hlab" x="' + c[0].toFixed(1) + '" y="' + c[1].toFixed(1) + '">' + (S.clock24 ? pad2(hr) : ((hr % 12 || 12) + (hr < 12 ? "am" : "pm"))) + "</text>";
+        }
+      }
+      // inner star
+      o += '<g class="inner"><circle r="86"/><rect x="-56" y="-56" width="112" height="112" transform="rotate(22.5)"/><rect x="-56" y="-56" width="112" height="112" transform="rotate(67.5)"/></g>';
+      if (T) {
+        PRAYERS.forEach((p) => {
+          const f = dayFrac(T[p.k]), d = dialPt(f, R), l = dialPt(f, R + 36);
+          const isNext = st.nextKey === p.k && st.nextIsToday;
+          o += '<circle class="pdot' + (isNext ? " next" : "") + '" cx="' + d[0].toFixed(1) + '" cy="' + d[1].toFixed(1) + '" r="' + (p.noAzan ? 4 : 6) + '"/>';
+          o += '<text class="plab" x="' + l[0].toFixed(1) + '" y="' + (l[1] - 6).toFixed(1) + '">' + label(p.k, now).en + "</text>";
+          o += '<text class="ptm" x="' + l[0].toFixed(1) + '" y="' + (l[1] + 7).toFixed(1) + '">' + fmt(T[p.k], !S.clock24) + "</text>";
+        });
+        const f = dayFrac(now), a = dialPt(f, R - 30), b = dialPt(f, R - 14), c = dialPt(f, R);
+        o += '<line class="hand" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"/>';
+        const day = now >= T.sunrise && now < T.maghrib;
+        if (day) o += '<circle class="orb" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="10"/>';
+        else o += '<path class="orb" d="M' + (c[0] + 3).toFixed(1) + " " + (c[1] - 9.5).toFixed(1) + "A10 10 0 1 0 " + (c[0] + 3).toFixed(1) + " " + (c[1] + 9.5).toFixed(1) + "A8 8 0 0 1 " + (c[0] + 3).toFixed(1) + " " + (c[1] - 9.5).toFixed(1) + 'Z"/>';
+      }
+      o += '<text class="c-time" id="dlTime" y="-14"></text><text class="c-next" id="dlNext" y="26" lang="ar"></text><text class="c-sub" id="dlSub" y="52"></text></svg>';
+      box.innerHTML = o;
+    }
+    const h = now.getHours();
+    $("dlTime").textContent = S.clock24 ? pad2(h) + ":" + pad2(now.getMinutes()) : (h % 12 || 12) + ":" + pad2(now.getMinutes());
+    if (!T) { $("dlNext").textContent = ""; $("dlSub").textContent = "Set your location"; return; }
+    const L = label(st.nextKey, st.nextIsToday ? now : new Date(+now + 864e5));
+    $("dlNext").textContent = L.ar;
+    $("dlSub").textContent = L.en + " in " + (st.nextTime ? dur(st.nextTime - now) : "");
+  }
+
+  function faceArabic(now, T, st) {
+    const box = $("faceArabic");
+    if (!faceState.arabic) {
+      faceState.arabic = true;
+      box.innerHTML = '<div class="ar-clock" id="arClock" lang="ar"></div>' +
+        '<svg class="ar-orn" viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 12H170M230 12H400" stroke="currentColor" stroke-width="1"/><path d="M200 2L210 12L200 22L190 12Z" fill="currentColor"/><circle cx="178" cy="12" r="2.5" fill="currentColor"/><circle cx="222" cy="12" r="2.5" fill="currentColor"/></svg>' +
+        '<div class="ar-next" id="arNext" lang="ar"></div><div class="ar-sub" id="arSub" lang="ar"></div><div class="ar-en" id="arEn"></div><div class="ar-row" id="arRow"></div>';
+    }
+    const t = arTime(now);
+    $("arClock").innerHTML = t.t + (t.p ? "<small>" + t.p + "</small>" : "");
+    if (!T) { $("arNext").textContent = ""; $("arSub").textContent = ""; $("arEn").textContent = "Open settings to add your location"; $("arRow").innerHTML = ""; return; }
+    const L = label(st.nextKey, st.nextIsToday ? now : new Date(+now + 864e5));
+    $("arNext").textContent = "صلاة " + L.ar;
+    $("arSub").textContent = st.nextTime ? arDur(st.nextTime - now) : "";
+    $("arEn").textContent = L.en + " in " + (st.nextTime ? dur(st.nextTime - now) : "") + (st.nextTime ? ", at " + fmt(st.nextTime, true) : "");
+    const key = now.toDateString() + st.nextKey + st.nextIsToday + S.clock24 + JSON.stringify(Object.values(T).map((d) => +d));
+    if (faceState.arKey !== key) {
+      faceState.arKey = key;
+      $("arRow").innerHTML = PRAYERS.map((p) => { const x = arTime(T[p.k]); return '<div class="' + (st.nextIsToday && st.nextKey === p.k ? "next" : "") + '">' + label(p.k, now).ar + "<b>" + x.t + "</b></div>"; }).join("");
+    }
+  }
+  $("stopBtn").addEventListener("click", endAzan);
+  setInterval(() => { if (started) heartbeat(); }, 60e3);
+  window.__azanReady = true;
+  applyFace();
+  applyTheme();
+  syncForm();
+  loadAudio();
+  render();
+  setInterval(render, 1e3);
+})();
+</script>
+</body>
+</html>
